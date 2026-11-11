@@ -38,6 +38,12 @@ export const ChevronLeftIcon = (props: SVGProps<SVGSVGElement>) => (
     </svg>
 );
 
+export const ChevronRightIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg {...base} {...props}>
+        <path d="m9 6 6 6-6 6" />
+    </svg>
+);
+
 export const RefrigeratorIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg {...base} {...props}>
         <rect x="6" y="3" width="12" height="18" rx="2" />

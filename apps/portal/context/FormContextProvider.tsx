@@ -26,6 +26,8 @@ const FormContextProvider = ({ children }: { children: ReactNode }) => {
     const [form, rawDispatch] = useReducer(formReducer, {
         cursor: { stepId: FIRST_FORM_STEP_ID },
         availability: null,
+        arrivalConsent: false,
+        selectedStartTime: null,
         progress: 0,
         repairs: [],
         customerDetail: defaultCustomerDetail,

@@ -81,6 +81,18 @@ export function formReducer(state: FormState, action: FormAction): FormState {
                 availability: action.availability,
             };
         }
+        case "set_arrival_consent":
+            return { ...state, arrivalConsent: action.arrivalConsent };
+        case "set_selected_start_time":
+            return {
+                ...state,
+                selectedStartTime: action.startTime,
+                // Consent names the exact time, so a new time needs a new tick.
+                arrivalConsent:
+                    action.startTime === state.selectedStartTime
+                        ? state.arrivalConsent
+                        : false,
+            };
         case "next_step": {
             const currStep = allSteps[state.cursor.stepId];
             if (!currStep) return state;

@@ -33,6 +33,18 @@ export const FINAL_CONFIRM_STEP_ID: StepId = "hr_confirm_step";
 
 export type ListItem = { id: string; label: string };
 
+/** 10 digits, or 11 with a leading US country code 1. Formatting ignored. */
+export const isValidUsPhone = (phone: string) => {
+    const digits = phone.replace(/\D/g, "");
+    return (
+        digits.length === 10 || (digits.length === 11 && digits.startsWith("1"))
+    );
+};
+
+/** Deliberately loose — something@something.tld. The server re-validates. */
+export const isValidEmail = (email: string) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
 export const globalInitSteps: FormStep[] = [
     {
         id: FIRST_FORM_STEP_ID,
@@ -155,7 +167,9 @@ const globalFinalSteps: FormStep[] = [
         id: "hr_arrival_window",
         label: "Arrival Selection",
         Component: DateSelect,
-        validate: () => {
+        validate: (state) => {
+            if (!state.selectedStartTime)
+                return { success: false, error: "Please pick a time" };
             return { success: true, value: "ok" };
         },
         hasFooter: true,
@@ -165,7 +179,26 @@ const globalFinalSteps: FormStep[] = [
         id: "hr_confirm_booking",
         label: "Confirm Booking",
         Component: ConfirmBooking,
-        validate: () => {
+        validate: (state) => {
+            const { fullName, phone, email } = state.customerDetail;
+            if (fullName.trim() === "")
+                return { success: false, error: "Please enter your name" };
+            if (!isValidUsPhone(phone))
+                return {
+                    success: false,
+                    error: "Please enter a valid mobile number",
+                };
+            // Optional, but if they typed one it has to be usable.
+            if (email.trim() !== "" && !isValidEmail(email))
+                return {
+                    success: false,
+                    error: "Please enter a valid email or leave it blank",
+                };
+            if (!state.arrivalConsent)
+                return {
+                    success: false,
+                    error: "Please confirm the arrival window",
+                };
             return { success: true, value: "ok" };
         },
         hasFooter: true,
@@ -241,6 +274,8 @@ export type FormAction =
     | { type: "set_error"; error?: string }
     | { type: "set_session_id"; sessionId: string }
     | { type: "set_availability"; availability: AvailabilityResult | null }
+    | { type: "set_arrival_consent"; arrivalConsent: boolean }
+    | { type: "set_selected_start_time"; startTime: IsoString | null }
     | { type: "set_customer_detail"; customerDetail: CustomerDetail }
     | { type: "set_phone"; phone: string }
     | { type: "set_progress"; progress: number }
@@ -263,6 +298,8 @@ export type CustomerDetail = {
     customerId: string;
     fullName: string;
     phone: string;
+    /** Optional — "" when the customer leaves it blank. */
+    email: string;
     address: Address;
 };
 
@@ -270,6 +307,7 @@ export const defaultCustomerDetail: CustomerDetail = {
     customerId: "",
     fullName: "",
     phone: "",
+    email: "",
     address: {
         street: "",
         city: "",
@@ -314,6 +352,10 @@ export type FormState = {
     progress: number;
     error?: string;
     availability: AvailabilityResult | null;
+    /** Customer agreed to a technician arriving in their chosen window. */
+    arrivalConsent: boolean;
+    /** The visit's start, a UTC instant picked from availability.startTimes. */
+    selectedStartTime: IsoString | null;
     // if we have already seen a screen and its filter out state is true we still want to keep the screen
     seenScreen: { [key: StepId]: boolean };
 };
