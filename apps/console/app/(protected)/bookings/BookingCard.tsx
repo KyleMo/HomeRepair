@@ -28,6 +28,14 @@ const STATUS_CHIP: Record<
 
 const BookingCard = ({ booking, timezone }: BookingCardProps) => {
     const chip = STATUS_CHIP[booking.status];
+    // One visit can cover several appliances: "Refrigerator, Oven".
+    const applianceLabel =
+        booking.repairs
+            .map((r) => r.company_service.appliance_type.name)
+            .join(", ") || "Repair";
+    const symptomLabel = booking.repairs
+        .flatMap((r) => r.symptoms.map((s) => s.symptom.name))
+        .join(", ");
 
     return (
         <Card sx={{ overflow: "hidden" }}>
@@ -98,7 +106,7 @@ const BookingCard = ({ booking, timezone }: BookingCardProps) => {
                                 sx={{ fontWeight: 700, fontSize: 17 }}
                                 noWrap
                             >
-                                {booking.company_service.appliance_type.name}
+                                {applianceLabel}
                             </Typography>
                             <Chip
                                 size="small"
@@ -113,9 +121,7 @@ const BookingCard = ({ booking, timezone }: BookingCardProps) => {
                             noWrap
                             sx={{ fontSize: 12.5, fontWeight: 500 }}
                         >
-                            {booking.booking_symptoms.map(
-                                (s) => s.symptom.name + ", ",
-                            )}
+                            {symptomLabel}
                         </Typography>
 
                         <Stack

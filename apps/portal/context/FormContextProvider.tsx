@@ -24,6 +24,8 @@ const FormContextProvider = ({ children }: { children: ReactNode }) => {
         arrivalConsent: false,
         selectedStartTime: null,
         availabilityDay: null,
+        notice: null,
+        booking: null,
         progress: 0,
         repairs: [],
         customerDetail: defaultCustomerDetail,

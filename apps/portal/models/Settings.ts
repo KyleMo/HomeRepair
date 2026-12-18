@@ -68,6 +68,17 @@ export type PortalCompany = Prisma.CompanyGetPayload<{
     select: ReturnType<typeof portalCompanySelect>;
 }>;
 
+/**
+ * Brands the portal offers: system defaults plus the company's own. A separate
+ * query from the company select, since system brands aren't related to it.
+ */
+export const portalBrandsWhere = (companyId: string) =>
+    ({
+        OR: [{ company_id: null }, { company_id: companyId }],
+    }) satisfies Prisma.BrandWhereInput;
+
+export type PortalBrand = { id: string; name: string };
+
 export type PortalService = PortalCompany["company_services"];
 export type PortalSymptom = PortalService[number]["appliance_type"]["symptoms"];
 export type PortalDoW = NonNullable<

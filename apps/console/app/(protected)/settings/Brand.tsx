@@ -402,6 +402,20 @@ const Brand = ({
                             />
                             <TextField
                                 size="small"
+                                fullWidth
+                                type="email"
+                                label="Email"
+                                value={company.email ?? ""}
+                                onChange={(event) =>
+                                    onCompanyChange({
+                                        // Emptied means "no email", as above.
+                                        email: event.target.value.trim() || null,
+                                    })
+                                }
+                                helperText="Customers' replies to booking confirmations go here."
+                            />
+                            <TextField
+                                size="small"
                                 label="Corner radius"
                                 type="number"
                                 value={radius}

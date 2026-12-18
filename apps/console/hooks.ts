@@ -210,6 +210,7 @@ export const useCompanySettings = () => {
             patch.company = {
                 name: draft.company.name,
                 phone: draft.company.phone,
+                email: draft.company.email,
                 timezone: draft.company.timezone,
             };
 

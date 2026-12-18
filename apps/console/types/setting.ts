@@ -68,6 +68,8 @@ export type CompanyIdentity = {
     slug: string;
     name: string;
     phone: string | null;
+    /** Reply-To on booking confirmation emails. */
+    email: string | null;
     /** IANA identifier — the zone `open_at`/`close_at` are read in. */
     timezone: string;
 };
@@ -172,6 +174,12 @@ const companyPatchSchema = z
             .max(32)
             .nullable()
             .transform((phone) => phone || null),
+        // Same: an emptied field means "no email". Customer replies to
+        // confirmations go here, so it has to be a real address.
+        email: z
+            .union([z.email().max(254), z.literal("")])
+            .nullable()
+            .transform((email) => email || null),
         timezone: z
             .string()
             .refine(

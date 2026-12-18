@@ -39,7 +39,7 @@ const predictionToAddress = async (
                     true,
                 ),
                 zipcode: getComponent(components, "postal_code"),
-                formattedAddress: place.formattedAddress,
+                formattedAddress: place.formattedAddress ?? "",
             } as Address,
         };
     } catch (error) {

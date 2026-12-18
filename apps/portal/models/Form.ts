@@ -20,6 +20,8 @@ export type FormAction =
     | { type: "set_arrival_consent"; arrivalConsent: boolean }
     | { type: "set_selected_start_time"; startTime: IsoString | null }
     | { type: "set_availability_day"; day: IsoString | null }
+    | { type: "set_notice"; notice: string | null }
+    | { type: "set_booking"; booking: BookingConfirmation | null }
     | { type: "set_customer_detail"; customerDetail: CustomerDetail }
     | { type: "set_phone"; phone: string }
     | { type: "set_progress"; progress: number }
@@ -93,6 +95,19 @@ export const repairSchema = z.object({
 });
 export type Repair = z.infer<typeof repairSchema>;
 
+/**
+ * The customer's answer when they don't know the brand. It's a real choice, so
+ * the brand step counts it as answered, but it isn't a Brand row: anything
+ * sent to the API goes through `apiBrandId`, which turns it into null.
+ */
+export const UNKNOWN_BRAND_ID = "unknown";
+
+/** The brand id the API and database understand: a Brand row id, or null. */
+export const apiBrandId = (repair: Pick<Repair, "brandId">): string | null =>
+    repair.brandId && repair.brandId !== UNKNOWN_BRAND_ID
+        ? repair.brandId
+        : null;
+
 export type Model = {
     id: string;
     label: string;
@@ -114,6 +129,17 @@ export const availabilityResultSchema = z.object({
 });
 export type AvailabilityResult = z.infer<typeof availabilityResultSchema>;
 
+// Mirrors the POST /api/company/[companyId]/book success response.
+export const bookingConfirmationSchema = z.object({
+    id: z.string(),
+    /** UTC instants. */
+    startTime: z.string(),
+    endTime: z.string(),
+    /** IANA zone the visit happens in. */
+    timezone: z.string(),
+});
+export type BookingConfirmation = z.infer<typeof bookingConfirmationSchema>;
+
 export const formStateSchema = z.object({
     customerDetail: customerDetailSchema,
     cursor: stepCursorSchema,
@@ -130,15 +156,35 @@ export const formStateSchema = z.object({
      * so leaving and returning to the step reopens the same day. null = today.
      */
     availabilityDay: z.string().nullable(),
+    /**
+     * A non-fatal message for the current step, e.g. "that time was just
+     * taken". Unlike `error`, it doesn't replace the step with the error page.
+     */
+    notice: z.string().nullable(),
+    /** Set once the booking API has saved the visit. */
+    booking: bookingConfirmationSchema.nullable(),
     // if we have already seen a screen and its filter out state is true we still want to keep the screen
     seenScreen: z.record(z.string(), z.boolean()),
 });
 export type FormState = z.infer<typeof formStateSchema>;
 
+export type StepSubmitContext = {
+    companyId: string;
+    /** Booking-attempt session token, so the server can link the attempt. */
+    sessionId: string | null;
+    dispatch: (action: FormAction) => void;
+};
+
 export type FormStep = {
     id: StepId;
     label: string;
     validate: (state: FormState) => Result<string>;
+    /**
+     * Runs after validate passes and before advancing. Return true to move to
+     * the next step; false means the step handled the outcome itself (shown an
+     * error, moved the cursor, etc.).
+     */
+    submit?: (state: FormState, ctx: StepSubmitContext) => Promise<boolean>;
     includeInFlow?: (state: FormState) => boolean;
     hasFooter: boolean;
     canSkip: boolean;

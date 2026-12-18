@@ -15,6 +15,7 @@ import Confirm from "@/components/steps/Success";
 import SnapModelTag from "@/components/steps/SnapModelTag";
 import ConfirmBooking from "@/components/steps/ConfirmBooking";
 import AddressInput from "@/components/steps/AddressInput";
+import { submitBooking } from "@/lib/submitBooking";
 
 export const FIRST_FORM_STEP_ID: StepId = "hr_appliance";
 export const SUCCESS_STEP_ID: StepId = "hr_success_step";
@@ -106,11 +107,16 @@ const globalFinalSteps: FormStep[] = [
         id: "hr_address_input",
         label: "Address Input",
         validate: (state) => {
-            if (
-                !/(^\d{5}$)|(^\d{5}-\d{4}$)/.test(
-                    state.customerDetail.address.zipcode,
-                )
-            ) {
+            const { street, city, state: region, zipcode } =
+                state.customerDetail.address;
+            // Same requirements as the book route, so an address that passes
+            // here can't fail at the very last step.
+            if (street.trim() === "" || city.trim() === "" || region === "")
+                return {
+                    success: false,
+                    error: "Please pick a full street address",
+                };
+            if (!/(^\d{5}$)|(^\d{5}-\d{4}$)/.test(zipcode)) {
                 return {
                     success: false,
                     error: "Invalid zipcode entered",
@@ -175,6 +181,7 @@ const globalFinalSteps: FormStep[] = [
                 };
             return { success: true, value: "ok" };
         },
+        submit: submitBooking,
         hasFooter: true,
         canSkip: false,
         nextButtonText: "Confirm Booking",
