@@ -1,12 +1,9 @@
 import {
-    FormAction,
-    FormState,
+    allSteps,
     buildStepScreens,
     indexOfStep,
-    Screen,
-    StepCursor,
-    allSteps,
-} from "@/models/Form";
+} from "@/components/steps/registry";
+import { FormAction, FormState, Screen, StepCursor } from "@/models/Form";
 
 const screenToCursor = (screen?: Screen): StepCursor | null => {
     if (!screen) return null;
@@ -37,6 +34,12 @@ const locateCursor = (
 
 export function formReducer(state: FormState, action: FormAction): FormState {
     switch (action.type) {
+        case "set_error": {
+            return {
+                ...state,
+                error: action.error,
+            };
+        }
         case "set_customer_detail": {
             return {
                 ...state,
@@ -45,20 +48,6 @@ export function formReducer(state: FormState, action: FormAction): FormState {
         }
         case "set_repairs":
             return { ...state, repairs: action.repairs };
-        case "toggle_repair": {
-            // Also adds steps into flow
-            const repairExists = state.repairs.some(
-                (r) => r.id === action.repair.id,
-            );
-            if (repairExists)
-                return {
-                    ...state,
-                    repairs: state.repairs.filter(
-                        (r) => r.id !== action.repair.id,
-                    ),
-                };
-            return { ...state, repairs: [...state.repairs, action.repair] };
-        }
         case "update_repair": {
             const repairs = [...state.repairs];
             const index = repairs.findIndex((r) => r.id === action.repair.id);
@@ -76,6 +65,33 @@ export function formReducer(state: FormState, action: FormAction): FormState {
                 repairs,
             };
         }
+        case "add_repair":
+            return { ...state, repairs: [...state.repairs, action.repair] };
+        case "remove_repair":
+            return {
+                ...state,
+                repairs: state.repairs.filter((r) => r.id !== action.id),
+            };
+        case "set_availability": {
+            return {
+                ...state,
+                availability: action.availability,
+            };
+        }
+        case "set_arrival_consent":
+            return { ...state, arrivalConsent: action.arrivalConsent };
+        case "set_availability_day":
+            return { ...state, availabilityDay: action.day };
+        case "set_selected_start_time":
+            return {
+                ...state,
+                selectedStartTime: action.startTime,
+                // Consent names the exact time, so a new time needs a new tick.
+                arrivalConsent:
+                    action.startTime === state.selectedStartTime
+                        ? state.arrivalConsent
+                        : false,
+            };
         case "next_step": {
             const currStep = allSteps[state.cursor.stepId];
             if (!currStep) return state;

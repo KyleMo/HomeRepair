@@ -17,8 +17,10 @@ const MobileNumberInput = () => {
                     const isDeletion = (
                         e.nativeEvent as InputEvent
                     ).inputType?.startsWith("delete");
-                    const prevDigits =
-                        form.customerDetail.phone.replace(/\D/g, "");
+                    const prevDigits = form.customerDetail.phone.replace(
+                        /\D/g,
+                        "",
+                    );
                     let nextDigits = e.target.value.replace(/\D/g, "");
                     // If a deletion only removed an auto-inserted mask char
                     // (the ")" or a space) without changing any digit, drop the

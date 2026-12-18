@@ -13,7 +13,8 @@ export const slugify = (value: string): string =>
         .replace(/^-+|-+$/g, ""); // trim leading/trailing dashes
 
 export const formatPhoneNumber = (input: string) => {
-    const digits = input.replace(/\D/g, "");
+    // Accept stored E.164 ("+13105550142") by dropping the US country code.
+    const digits = input.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
     const match = digits.match(/^(\d{3})(\d{3})(\d{4})$/);
     if (!match) {
         return input;

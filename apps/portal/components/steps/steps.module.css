@@ -3,6 +3,9 @@
     width: 100%;
     padding: 0px 32px;
     flex-grow: 1;
+    /* Flex items default to min-height: auto (never smaller than content),
+       which would stop the body shrinking to fit the capped modal. */
+    min-height: 0;
     overflow: auto;
     display: flex;
     flex-direction: column;
@@ -23,6 +26,135 @@
 
 .muteText {
     color: var(--ds-color-text-muted);
+}
+
+/* Label + input + hint, stacked. */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-1);
+    margin-top: var(--ds-space-2);
+}
+
+.fieldLabel {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.fieldHint {
+    font-size: 0.8rem;
+    color: var(--ds-color-text-muted);
+}
+
+.fieldError {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #b42318;
+}
+
+/* ---- Success step ---- */
+.successHero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--ds-space-2);
+    margin: var(--ds-space-4) 0 var(--ds-space-2);
+}
+
+.successBadge {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--ds-color-selected-fill);
+    color: var(--ds-color-primary);
+    box-shadow: 0 0 0 6px var(--ds-color-primary-subtle);
+}
+
+.successIcon {
+    width: 32px;
+    height: 32px;
+}
+
+.successMessage {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ds-color-text-muted);
+}
+
+/* Same outline as .timeSlot / .consent so the flow reads as one set. */
+.summary {
+    margin: var(--ds-space-3) 0 0;
+    border: 1.5px solid
+        color-mix(in srgb, var(--ds-color-text) 25%, var(--ds-color-border));
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-color-surface);
+}
+
+.summaryRow {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: var(--ds-space-3);
+    padding: var(--ds-space-3);
+}
+
+.summaryRow + .summaryRow {
+    border-top: 1px solid var(--ds-color-border);
+}
+
+.summaryLabel {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ds-color-text-muted);
+    padding-top: 2px;
+}
+
+.summaryValue {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.successFootnote {
+    margin: var(--ds-space-3) 0 var(--ds-space-5);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--ds-color-text-muted);
+}
+
+/* Whole row is the click target, not just the box. */
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ds-space-3);
+    margin-top: var(--ds-space-4);
+    padding: var(--ds-space-3);
+    border: 1.5px solid
+        color-mix(in srgb, var(--ds-color-text) 25%, var(--ds-color-border));
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-color-surface);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.consent:has(input:checked) {
+    border-color: var(--ds-color-primary);
+    background: var(--ds-color-selected-fill);
+}
+
+.consentCheckbox {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    accent-color: var(--ds-color-primary);
+    cursor: pointer;
 }
 
 .grid {
@@ -105,6 +237,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    padding: 0.25rem;
 }
 
 .flexRow {
@@ -147,6 +280,200 @@
     display: flex;
     flex-direction: column;
     gap: 0px;
+}
+
+/* Takes the body's leftover height and scrolls on its own, so the title,
+   day heading and Next day button stay put. */
+/* Reserves three rows of slots + the "Show more" row whatever is showing
+   (skeleton, empty message or real times), so changing days doesn't jump. */
+.timeArea {
+    --slot-height: 2.75rem;
+    --show-more-height: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: calc(
+        3 * var(--slot-height) + 2 * var(--ds-space-2) + 4px +
+            var(--show-more-height)
+    );
+}
+
+.timeEmpty {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: var(--ds-space-4);
+    text-align: center;
+    color: var(--ds-color-text-muted);
+    border: 1.5px dashed var(--ds-color-border);
+    border-radius: var(--ds-radius-md);
+}
+
+.timeList {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ds-space-2);
+    /* Rows keep their natural height instead of stretching to fill. */
+    align-content: start;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    /* Room so the outlines aren't clipped by the scroll edge. */
+    padding: 2px;
+}
+
+.timeSlot {
+    /* Fixed height so .timeArea can reserve exactly three rows. */
+    box-sizing: border-box;
+    height: var(--slot-height, 2.75rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5rem;
+    /* It's a <button>; buttons don't inherit these by default. */
+    font-family: inherit;
+    color: var(--ds-color-text);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    white-space: nowrap;
+    border: 1.5px solid
+        color-mix(in srgb, var(--ds-color-text) 25%, var(--ds-color-border));
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-color-surface);
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.timeSlot:hover {
+    border-color: var(--ds-color-primary);
+    background: var(--ds-color-primary-subtle);
+}
+
+.timeSlot.selected {
+    border-color: var(--ds-color-primary);
+    color: var(--ds-color-selected-text);
+    background: var(--ds-color-selected-fill);
+    /* Doubles the border so the pick is obvious at a glance. */
+    box-shadow: 0 0 0 1px var(--ds-color-primary);
+}
+
+.timeSlot:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ds-color-focus-ring);
+}
+
+/* Placeholder slot while a day loads: same box, softly pulsing. */
+.timeSlotSkeleton {
+    cursor: default;
+    border-color: var(--ds-color-border);
+    background: var(--ds-color-track);
+    animation: slotPulse 1.2s ease-in-out infinite;
+}
+
+.timeSlotSkeleton:hover {
+    border-color: var(--ds-color-border);
+    background: var(--ds-color-track);
+}
+
+@keyframes slotPulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeSlotSkeleton {
+        animation: none;
+    }
+}
+
+/* ‹  Tomorrow / Nov 12, 2026  › — day switcher above the time grid. */
+.dayNav {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--ds-space-3);
+    margin: var(--ds-space-2) 0;
+}
+
+.dayNavLabel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+}
+
+.dayNavDay {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.dayNavDate {
+    font-size: 0.85rem;
+    color: var(--ds-color-text-muted);
+}
+
+/* Same outline as .timeSlot so the controls read as one set. */
+.dayNavButton {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1.5px solid
+        color-mix(in srgb, var(--ds-color-text) 25%, var(--ds-color-border));
+    border-radius: 50%;
+    background: var(--ds-color-surface);
+    color: var(--ds-color-primary);
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.dayNavButton:hover:not(:disabled) {
+    border-color: var(--ds-color-primary);
+    background: var(--ds-color-primary-subtle);
+}
+
+.dayNavButton:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ds-color-focus-ring);
+}
+
+.dayNavButton:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.dayNavIcon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+}
+
+/* Text-style button under the time grid. */
+.showMore {
+    align-self: center;
+    height: var(--show-more-height, 2.25rem);
+    padding: 0 var(--ds-space-3);
+    border: none;
+    border-radius: var(--ds-radius-sm);
+    background: transparent;
+    color: var(--ds-color-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.showMore:hover {
+    background: var(--ds-color-primary-subtle);
 }
 
 .listItem {

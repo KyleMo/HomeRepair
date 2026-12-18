@@ -38,6 +38,12 @@ export const ChevronLeftIcon = (props: SVGProps<SVGSVGElement>) => (
     </svg>
 );
 
+export const ChevronRightIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg {...base} {...props}>
+        <path d="m9 6 6 6-6 6" />
+    </svg>
+);
+
 export const RefrigeratorIcon = (props: SVGProps<SVGSVGElement>) => (
     <svg {...base} {...props}>
         <rect x="6" y="3" width="12" height="18" rx="2" />
@@ -130,3 +136,26 @@ export const WineCoolerIcon = (props: SVGProps<SVGSVGElement>) => (
         <line x1="9" y1="18.6" x2="12" y2="18.6" />
     </svg>
 );
+
+export const CheckIcon = (props: SVGProps<SVGSVGElement>) => (
+    <svg {...base} {...props}>
+        <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+);
+
+type Icon = (props: SVGProps<SVGSVGElement>) => React.JSX.Element;
+
+// Keyed by appliance type name, normalized to lowercase letters only
+// ("Oven / Range" -> "ovenrange") so spacing and punctuation don't matter.
+const APPLIANCE_ICONS: Record<string, Icon> = {
+    refrigerator: RefrigeratorIcon,
+    ovenrange: RangeIcon,
+    dishwasher: DishwasherIcon,
+    washer: WasherIcon,
+    dryer: DryerIcon,
+    winecooler: WineCoolerIcon,
+};
+
+/** Icon for an appliance type name, or undefined if there isn't one. */
+export const applianceIcon = (name: string): Icon | undefined =>
+    APPLIANCE_ICONS[name.toLowerCase().replace(/[^a-z]/g, "")];

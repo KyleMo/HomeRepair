@@ -1,5 +1,5 @@
-import { allSteps } from "@/models/Form";
 import { useFormContext } from "../../context/hooks";
+import { allSteps } from "../steps/registry";
 import styles from "./footer.module.css";
 
 const Footer = () => {

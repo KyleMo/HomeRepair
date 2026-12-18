@@ -1,14 +1,24 @@
-import { useFormContext } from "@/context/hooks";
-import { allSteps } from "@/models/Form";
+import { useClient, useFormContext } from "@/context/hooks";
 import Header from "./Header";
 import Footer from "./Footer";
+import PortalError from "./PortalError";
+import { allSteps } from "../steps/registry";
 
 const PortalForm = () => {
     const { form } = useFormContext();
+    const { company } = useClient();
     const step = allSteps[form.cursor.stepId];
 
-    if (!step) {
-        return <h2>Failed to find current step</h2>;
+    // Any step can dispatch set_error (e.g. availability failed to load); the
+    // header stays so the customer can still close the modal.
+    if (form.error || !step) {
+        if (!step) console.error("[portal] unknown step", form.cursor.stepId);
+        return (
+            <>
+                <Header progress={form.progress} />
+                <PortalError phone={company.phone} />
+            </>
+        );
     }
     return (
         <>
@@ -24,7 +34,7 @@ const PortalForm = () => {
                     left: 5,
                 }}
             >
-                Powered by HomeRepair
+                Powered by DoorStep
             </div>
         </>
     );
