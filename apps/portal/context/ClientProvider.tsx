@@ -1,28 +1,34 @@
 "use client";
-import { PortalService, PortalSymptom } from "@/models/Settings";
+import {
+    PortalCompany,
+    PortalDoW,
+    PortalService,
+    PortalSymptom,
+} from "@/models/Settings";
 import { ReactNode, createContext } from "react";
 
 export const ClientContext = createContext<{
-    clientId: string;
-    symptoms: PortalSymptom[];
-    services: PortalService[];
+    company: PortalCompany;
+    symptoms: PortalSymptom;
+    services: PortalService;
+    openDoW: PortalDoW;
 } | null>(null);
 
 const ClientProvider = (props: {
-    clientId: string;
-    services: PortalService[];
+    company: PortalCompany;
     children: ReactNode;
 }) => {
-    const symptoms = props.services.flatMap(
-        (cs) => cs.appliance_type.symptoms,
-    ) as PortalSymptom[];
+    const services = props.company.company_services;
+    const symptoms = services.flatMap((cs) => cs.appliance_type.symptoms);
+    const openDoW = props.company.booking_setting?.days_of_the_week ?? [];
 
     return (
         <ClientContext.Provider
             value={{
-                clientId: props.clientId,
-                services: props.services,
+                company: props.company,
+                services,
                 symptoms,
+                openDoW,
             }}
         >
             {props.children}

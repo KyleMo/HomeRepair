@@ -52,6 +52,81 @@
     color: #b42318;
 }
 
+/* ---- Success step ---- */
+.successHero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--ds-space-2);
+    margin: var(--ds-space-4) 0 var(--ds-space-2);
+}
+
+.successBadge {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--ds-color-selected-fill);
+    color: var(--ds-color-primary);
+    box-shadow: 0 0 0 6px var(--ds-color-primary-subtle);
+}
+
+.successIcon {
+    width: 32px;
+    height: 32px;
+}
+
+.successMessage {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ds-color-text-muted);
+}
+
+/* Same outline as .timeSlot / .consent so the flow reads as one set. */
+.summary {
+    margin: var(--ds-space-3) 0 0;
+    border: 1.5px solid
+        color-mix(in srgb, var(--ds-color-text) 25%, var(--ds-color-border));
+    border-radius: var(--ds-radius-md);
+    background: var(--ds-color-surface);
+}
+
+.summaryRow {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: var(--ds-space-3);
+    padding: var(--ds-space-3);
+}
+
+.summaryRow + .summaryRow {
+    border-top: 1px solid var(--ds-color-border);
+}
+
+.summaryLabel {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ds-color-text-muted);
+    padding-top: 2px;
+}
+
+.summaryValue {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.successFootnote {
+    margin: var(--ds-space-3) 0 var(--ds-space-5);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--ds-color-text-muted);
+}
+
 /* Whole row is the click target, not just the box. */
 .consent {
     display: flex;
@@ -209,6 +284,31 @@
 
 /* Takes the body's leftover height and scrolls on its own, so the title,
    day heading and Next day button stay put. */
+/* Reserves three rows of slots + the "Show more" row whatever is showing
+   (skeleton, empty message or real times), so changing days doesn't jump. */
+.timeArea {
+    --slot-height: 2.75rem;
+    --show-more-height: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: calc(
+        3 * var(--slot-height) + 2 * var(--ds-space-2) + 4px +
+            var(--show-more-height)
+    );
+}
+
+.timeEmpty {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: var(--ds-space-4);
+    text-align: center;
+    color: var(--ds-color-text-muted);
+    border: 1.5px dashed var(--ds-color-border);
+    border-radius: var(--ds-radius-md);
+}
+
 .timeList {
     width: 100%;
     display: grid;
@@ -224,7 +324,13 @@
 }
 
 .timeSlot {
-    padding: 0.75rem 0.5rem;
+    /* Fixed height so .timeArea can reserve exactly three rows. */
+    box-sizing: border-box;
+    height: var(--slot-height, 2.75rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5rem;
     /* It's a <button>; buttons don't inherit these by default. */
     font-family: inherit;
     color: var(--ds-color-text);
@@ -259,6 +365,31 @@
 .timeSlot:focus-visible {
     outline: none;
     box-shadow: 0 0 0 3px var(--ds-color-focus-ring);
+}
+
+/* Placeholder slot while a day loads: same box, softly pulsing. */
+.timeSlotSkeleton {
+    cursor: default;
+    border-color: var(--ds-color-border);
+    background: var(--ds-color-track);
+    animation: slotPulse 1.2s ease-in-out infinite;
+}
+
+.timeSlotSkeleton:hover {
+    border-color: var(--ds-color-border);
+    background: var(--ds-color-track);
+}
+
+@keyframes slotPulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeSlotSkeleton {
+        animation: none;
+    }
 }
 
 /* ‹  Tomorrow / Nov 12, 2026  › — day switcher above the time grid. */
@@ -329,7 +460,8 @@
 /* Text-style button under the time grid. */
 .showMore {
     align-self: center;
-    padding: var(--ds-space-2) var(--ds-space-3);
+    height: var(--show-more-height, 2.25rem);
+    padding: 0 var(--ds-space-3);
     border: none;
     border-radius: var(--ds-radius-sm);
     background: transparent;

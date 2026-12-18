@@ -1,11 +1,5 @@
 "use client";
-import {
-    FIRST_FORM_STEP_ID,
-    FormAction,
-    FormState,
-    allSteps,
-    defaultCustomerDetail,
-} from "@/models/Form";
+import { FormAction, FormState, defaultCustomerDetail } from "@/models/Form";
 import {
     createContext,
     useCallback,
@@ -15,6 +9,7 @@ import {
 } from "react";
 import { formReducer } from "./FormReducer";
 import { usePortalSession } from "./hooks";
+import { FIRST_FORM_STEP_ID } from "@/components/steps/registry";
 
 export const FormContext = createContext<{
     form: FormState;
@@ -28,6 +23,7 @@ const FormContextProvider = ({ children }: { children: ReactNode }) => {
         availability: null,
         arrivalConsent: false,
         selectedStartTime: null,
+        availabilityDay: null,
         progress: 0,
         repairs: [],
         customerDetail: defaultCustomerDetail,

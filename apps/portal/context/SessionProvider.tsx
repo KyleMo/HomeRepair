@@ -19,7 +19,7 @@ const newSessionId = (): string =>
 
 const SessionProvider = ({ children }: { children: ReactNode }) => {
     const sessionRef = useRef<null | LocalSession>(null);
-    const { clientId } = useClient();
+    const { company } = useClient();
 
     const getSession = () => {
         if (typeof window === "undefined") return null;
@@ -73,10 +73,10 @@ const SessionProvider = ({ children }: { children: ReactNode }) => {
         const session = sessionRef.current;
         const steps = pendingRef.current;
 
-        if (!session || !clientId || steps.length === 0) return;
+        if (!session || !company.id || steps.length === 0) return;
 
         const payload: SessionRecordPayload = {
-            clientId,
+            clientId: company.id,
             sessionId: session.sessionId,
             completed: options?.completed ?? false,
             steps,
@@ -123,7 +123,7 @@ const SessionProvider = ({ children }: { children: ReactNode }) => {
     const createSession = () => {
         setSession({
             sessionId: newSessionId(),
-            clientId: clientId as string,
+            clientId: company.id as string,
             lastSequence: sequenceRef.current,
         });
     };

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useFormContext } from "@/context/hooks";
-import { isValidEmail, isValidUsPhone } from "@/models/Form";
 import { dayjs, formatPhoneNumberProgressive } from "@homerepair/utility";
 import TextInput from "../generic/TextInput";
 import StepTemplate from "./StepTemplate";
 import styles from "./steps.module.css";
+import { isValidEmail, isValidUsPhone } from "@/models/Form";
 
 const ConfirmBooking = () => {
     const { form, dispatch } = useFormContext();
@@ -124,7 +124,7 @@ const ConfirmBooking = () => {
                     }
                 >
                     {phoneError ??
-                        "Your technician will text you when they're on the way."}
+                        "So your technician can reach you about the visit."}
                 </span>
             </div>
 

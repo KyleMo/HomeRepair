@@ -5,4 +5,5 @@ node_modules/
 # .env.local, .env.development.local, etc. — in any package
 .env*.local
 *.log
+*.tsbuildinfo
 .DS_Store

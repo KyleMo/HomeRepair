@@ -3,11 +3,26 @@ import { useState } from "react";
 import styles from "./steps.module.css";
 import { useClient, useFormContext } from "../../context/hooks";
 import StepTemplate from "./StepTemplate";
+import { applianceIcon } from "../icons";
+
+// Appliances shown before "Show more" — three rows of the two-column grid.
+const COLLAPSED_SERVICE_COUNT = 6;
 
 const ApplianceSelection = () => {
     const { services } = useClient();
     const { form, dispatch } = useFormContext();
-    const [showMore, setShowMore] = useState<boolean>(false);
+    // Start expanded if a hidden appliance is already picked (e.g. coming
+    // back to this step), so the selection isn't tucked out of sight.
+    const [showAll, setShowAll] = useState<boolean>(() =>
+        services
+            .slice(COLLAPSED_SERVICE_COUNT)
+            .some((s) => form.repairs.some((r) => r.companyServiceId === s.id)),
+    );
+
+    const visibleServices = showAll
+        ? services
+        : services.slice(0, COLLAPSED_SERVICE_COUNT);
+    const hiddenCount = services.length - visibleServices.length;
 
     return (
         <StepTemplate
@@ -15,7 +30,7 @@ const ApplianceSelection = () => {
             subtitle="Tap the appliance(s) giving you trouble."
         >
             <ul className={styles.grid}>
-                {services.map(
+                {visibleServices.map(
                     ({
                         id: companyServiceId,
                         appliance_type: { id: applianceTypeId, name },
@@ -23,6 +38,7 @@ const ApplianceSelection = () => {
                         const existing = form.repairs.find(
                             (r) => r.companyServiceId === companyServiceId,
                         );
+                        const Icon = applianceIcon(name);
                         return (
                             <li key={companyServiceId}>
                                 <button
@@ -48,7 +64,9 @@ const ApplianceSelection = () => {
                                     }
                                 >
                                     <span className={styles.iconWrap}>
-                                        {/* <Icon className={styles.icon} /> */}
+                                        {Icon && (
+                                            <Icon className={styles.icon} />
+                                        )}
                                     </span>
                                     <span className={styles.label}>{name}</span>
                                 </button>
@@ -57,12 +75,15 @@ const ApplianceSelection = () => {
                     },
                 )}
             </ul>
-            <div
-                onClick={() => setShowMore((prev) => !prev)}
-                style={{ cursor: "pointer" }}
-            >
-                Show More
-            </div>
+            {hiddenCount > 0 && (
+                <button
+                    type="button"
+                    className={styles.showMore}
+                    onClick={() => setShowAll(true)}
+                >
+                    Show {hiddenCount} more
+                </button>
+            )}
         </StepTemplate>
     );
 };

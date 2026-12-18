@@ -9,23 +9,35 @@ import { dayjs, formatJobTimeInterval, type Dayjs } from "@homerepair/utility";
 // Times shown before "Show more" — three rows of the two-column grid.
 const COLLAPSED_SLOT_COUNT = 6;
 
+/**
+ * Handles the case when the user comes back and the time has turned to the next day
+ * Extremely rare edge case thanks claude
+ */
+const savedFutureDay = (day: string | null): Dayjs | null => {
+    if (!day) return null;
+    const parsed = dayjs(day);
+    return parsed.isAfter(dayjs()) ? parsed : null;
+};
+
 const DateSelect = () => {
-    const { clientId } = useClient();
+    const { company } = useClient();
     const { form, dispatch } = useFormContext();
-    // Company-local midnight of the day being viewed; null means today, which
-    // searches from now so past slots aren't offered.
-    const [day, setDay] = useState<Dayjs | null>(null);
     const [loading, setLoading] = useState(true);
     const [showAllTimes, setShowAllTimes] = useState(false);
+    // Jump past closed days only until the customer picks a day themselves —
+    // otherwise "previous" onto a closed day would bounce them forward again.
+    const [skipClosedDays, setSkipClosedDays] = useState(
+        form.availabilityDay === null,
+    );
 
     const availability = form.availability;
     const timezone = availability?.timezone;
 
-    const viewedDay =
-        day ??
-        (availability
-            ? dayjs(availability.date).tz(availability.timezone)
-            : null);
+    const viewedDay = availability
+        ? timezone
+            ? dayjs(availability.date).tz(timezone)
+            : dayjs(availability.date)
+        : null;
     const today = timezone ? dayjs().tz(timezone).startOf("day") : null;
     const daysFromToday =
         viewedDay && today
@@ -37,7 +49,11 @@ const DateSelect = () => {
     const goToDay = (offset: 1 | -1) => {
         if (!viewedDay || !today) return;
         const target = viewedDay.add(offset, "day").startOf("day");
-        setDay(target.isAfter(today) ? target : null);
+        setSkipClosedDays(false);
+        dispatch({
+            type: "set_availability_day",
+            day: target.isAfter(today) ? target.toISOString() : null,
+        });
         setShowAllTimes(false);
     };
 
@@ -49,35 +65,40 @@ const DateSelect = () => {
               : viewedDay?.format("dddd");
 
     const startTimes = availability?.startTimes ?? [];
-    const visibleStartTimes = showAllTimes
-        ? startTimes
-        : startTimes.slice(0, COLLAPSED_SLOT_COUNT);
+    // Coming back with a later time picked: open expanded so it's visible.
+    const selectedIsHidden =
+        !!form.selectedStartTime &&
+        startTimes.indexOf(form.selectedStartTime) >= COLLAPSED_SLOT_COUNT;
+    const visibleStartTimes =
+        showAllTimes || selectedIsHidden
+            ? startTimes
+            : startTimes.slice(0, COLLAPSED_SLOT_COUNT);
     const hiddenCount = startTimes.length - visibleStartTimes.length;
 
     useEffect(() => {
-        // should only refetch if we are on this page though
-        if (form.cursor.stepId !== "hr_arrival_window") return;
-
         const controller = new AbortController();
         setLoading(true);
 
         const fetchAvailability = async () => {
             try {
                 const res = await fetch(
-                    `/api/company/${clientId}/availability`,
+                    `/api/company/${company.id}/availability`,
                     {
                         method: "POST",
                         headers: {
                             "Content-Type": "application/json",
                         },
                         body: JSON.stringify({
-                            from: (day ?? dayjs()).toISOString(),
+                            from: (
+                                savedFutureDay(form.availabilityDay) ?? dayjs()
+                            ).toISOString(),
                             // The API wants nulls, not missing keys.
                             repairs: form.repairs.map((r) => ({
                                 companyServiceId: r.companyServiceId,
                                 brandId: r.brandId ?? null,
                                 symptomId: r.symptoms[0] ?? null,
                             })),
+                            skipClosedDays,
                         }),
                         signal: controller.signal,
                     },
@@ -93,7 +114,7 @@ const DateSelect = () => {
                 setLoading(false);
                 dispatch({
                     type: "set_error",
-                    error: "Failed to load availabilty",
+                    error: "Failed to load availability",
                 });
             }
         };
@@ -101,12 +122,21 @@ const DateSelect = () => {
         fetchAvailability();
 
         return () => controller.abort();
-    }, [clientId, dispatch, form.repairs, form.cursor.stepId, day]);
+        // The ISO string, not a Dayjs: a new object each render would refetch
+        // in a loop.
+    }, [
+        company.id,
+        dispatch,
+        form.repairs,
+        form.cursor.stepId,
+        form.availabilityDay,
+        skipClosedDays,
+    ]);
 
     return (
         <StepTemplate
             title={"Pick an arrival window"}
-            subtitle="Your technician will text when they're on the way."
+            subtitle="Choose when you'd like your technician to arrive."
         >
             {viewedDay && (
                 <div className={styles.dayNav}>
@@ -137,59 +167,77 @@ const DateSelect = () => {
                 </div>
             )}
 
-            {loading || !availability ? (
-                <div>Loading available times…</div>
-            ) : startTimes.length === 0 ? (
-                <div>No times available. Please try another day.</div>
-            ) : (
-                <>
-                    <div className={styles.timeList}>
-                        {visibleStartTimes.map((startTime) => {
-                            const start = dayjs(startTime);
-                            const end = start.add(
-                                availability.durationMinutes,
-                                "minute",
-                            );
-                            const isSelected =
-                                form.selectedStartTime === startTime;
-                            return (
-                                <button
-                                    type="button"
-                                    key={startTime}
-                                    className={
-                                        isSelected
-                                            ? `${styles.timeSlot} ${styles.selected}`
-                                            : styles.timeSlot
-                                    }
-                                    aria-pressed={isSelected}
-                                    onClick={() =>
-                                        dispatch({
-                                            type: "set_selected_start_time",
-                                            startTime,
-                                        })
-                                    }
-                                >
-                                    {formatJobTimeInterval(
-                                        start,
-                                        end,
-                                        availability.timezone,
-                                    )}
-                                </button>
-                            );
-                        })}
+            {/* Fixed minimum height across loading / empty / loaded, so
+                switching days doesn't make the modal jump. */}
+            <div className={styles.timeArea} aria-busy={loading}>
+                {loading || !availability ? (
+                    // Same size and grid as the real slots, so swapping them in
+                    // doesn't shift anything.
+                    <div className={styles.timeList} aria-label="Loading times">
+                        {Array.from(
+                            { length: COLLAPSED_SLOT_COUNT },
+                            (_, i) => (
+                                <div
+                                    key={i}
+                                    className={`${styles.timeSlot} ${styles.timeSlotSkeleton}`}
+                                />
+                            ),
+                        )}
                     </div>
-                    {hiddenCount > 0 && (
-                        <button
-                            type="button"
-                            className={styles.showMore}
-                            onClick={() => setShowAllTimes(true)}
-                        >
-                            Show {hiddenCount} more{" "}
-                            {hiddenCount === 1 ? "time" : "times"}
-                        </button>
-                    )}
-                </>
-            )}
+                ) : startTimes.length === 0 ? (
+                    <div className={styles.timeEmpty}>
+                        No times available. Please try another day.
+                    </div>
+                ) : (
+                    <>
+                        <div className={styles.timeList}>
+                            {visibleStartTimes.map((startTime) => {
+                                const start = dayjs(startTime);
+                                const end = start.add(
+                                    availability.durationMinutes,
+                                    "minute",
+                                );
+                                const isSelected =
+                                    form.selectedStartTime === startTime;
+                                return (
+                                    <button
+                                        type="button"
+                                        key={startTime}
+                                        className={
+                                            isSelected
+                                                ? `${styles.timeSlot} ${styles.selected}`
+                                                : styles.timeSlot
+                                        }
+                                        aria-pressed={isSelected}
+                                        onClick={() =>
+                                            dispatch({
+                                                type: "set_selected_start_time",
+                                                startTime,
+                                            })
+                                        }
+                                    >
+                                        {formatJobTimeInterval(
+                                            start,
+                                            end,
+                                            availability.timezone,
+                                        )}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        {hiddenCount > 0 && (
+                            <button
+                                type="button"
+                                className={styles.showMore}
+                                onClick={() => setShowAllTimes(true)}
+                            >
+                                Show {hiddenCount} more{" "}
+                                {hiddenCount === 1 ? "time" : "times"}
+                            </button>
+                        )}
+                    </>
+                )}
+            </div>
         </StepTemplate>
     );
 };

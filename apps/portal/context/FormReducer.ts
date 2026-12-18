@@ -1,12 +1,9 @@
 import {
-    FormAction,
-    FormState,
+    allSteps,
     buildStepScreens,
     indexOfStep,
-    Screen,
-    StepCursor,
-    allSteps,
-} from "@/models/Form";
+} from "@/components/steps/registry";
+import { FormAction, FormState, Screen, StepCursor } from "@/models/Form";
 
 const screenToCursor = (screen?: Screen): StepCursor | null => {
     if (!screen) return null;
@@ -83,6 +80,8 @@ export function formReducer(state: FormState, action: FormAction): FormState {
         }
         case "set_arrival_consent":
             return { ...state, arrivalConsent: action.arrivalConsent };
+        case "set_availability_day":
+            return { ...state, availabilityDay: action.day };
         case "set_selected_start_time":
             return {
                 ...state,

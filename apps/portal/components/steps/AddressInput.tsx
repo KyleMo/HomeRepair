@@ -1,5 +1,4 @@
 import TextInput from "../generic/TextInput";
-import { VerifiedCheck } from "../icons";
 import StepTemplate from "./StepTemplate";
 import { useFormContext } from "@/context/hooks";
 import styles from "./steps.module.css";
@@ -111,19 +110,6 @@ const AddressInput = () => {
                         ))}
                     </ul>
                 )}
-            </div>
-            <div className={styles.flexRow}>
-                <VerifiedCheck
-                    xmlns="http://www.w3.org/2000/svg"
-                    height="24px"
-                    viewBox="0 -960 960 960"
-                    width="24px"
-                    fill="currentColor"
-                    className={styles.muteText}
-                />
-                <span className={styles.muteText}>
-                    Serving Pasadena, Glendale, Burbank
-                </span>
             </div>
         </StepTemplate>
     );

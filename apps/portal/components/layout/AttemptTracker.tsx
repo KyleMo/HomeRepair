@@ -1,8 +1,8 @@
 "use client";
 import { useFormContext, usePortalSession } from "@/context/hooks";
-import { StepCursor, allSteps } from "@/models/Form";
+import { StepCursor } from "@/models/Form";
 import { useEffect, useRef } from "react";
-const SUCCESS_STEP_ID = "hr_success_step";
+import { SUCCESS_STEP_ID, allSteps } from "../steps/registry";
 
 const AttemptTracker = () => {
     const { form } = useFormContext();

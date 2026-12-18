@@ -1,9 +1,8 @@
 "use client";
-import { useFormContext } from "../../context/hooks";
-import { ChevronLeftIcon, CloseIcon, PhoneIcon } from "../icons";
+import { useClient, useFormContext } from "../../context/hooks";
+import { ChevronLeftIcon, CloseIcon } from "../icons";
 import IconButton from "../generic/Button";
 import styles from "./header.module.css";
-import { formatPhoneNumber } from "@homerepair/utility";
 
 type HeaderProps = {
     progress: number;
@@ -11,10 +10,16 @@ type HeaderProps = {
 
 const Header = ({ progress }: HeaderProps) => {
     const { dispatch } = useFormContext();
+    const { company } = useClient();
     const closeModal = () => {
         window.parent.postMessage("close", "*");
     };
-    const businessName = "Reyes Appliance Repair";
+    // First letter of the first two words: "Reyes Appliance Repair" -> "RA".
+    const avatarLetters = company.name
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((word) => word[0] ?? "")
+        .join("");
 
     return (
         <header className={styles.header}>
@@ -27,10 +32,10 @@ const Header = ({ progress }: HeaderProps) => {
                     />
                 </IconButton>
                 <span className={styles.avatar} aria-hidden>
-                    RA
+                    {avatarLetters}
                 </span>
-                <span className={styles.name} title={businessName}>
-                    {businessName}
+                <span className={styles.name} title={company.name}>
+                    {company.name}
                 </span>
                 <IconButton onClick={closeModal}>
                     <CloseIcon

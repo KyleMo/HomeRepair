@@ -3,7 +3,7 @@ import {
     buildAvailabilityForDay,
     ceilToQuarterHour,
     dayjs,
-    type Dayjs,
+    getDayOfWeekByInt,
 } from "@homerepair/utility";
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
@@ -19,6 +19,7 @@ const availabilityInputRequest = z.object({
             symptomId: z.string().nullable(),
         }),
     ),
+    skipClosedDays: z.boolean(),
 });
 
 type DurationOverride = {
@@ -71,9 +72,8 @@ export const POST = async (
 ) => {
     try {
         const companyId = (await params).companyId;
-        const { from, repairs } = availabilityInputRequest.parse(
-            await _request.json(),
-        );
+        const { from, repairs, skipClosedDays } =
+            availabilityInputRequest.parse(await _request.json());
 
         if (!companyId)
             return NextResponse.json(
@@ -88,16 +88,8 @@ export const POST = async (
             );
         }
 
-        // default to search for availabilty starting now if from not defined
-        let fromDate: Dayjs | null = null;
-
-        try {
-            if (from) fromDate = dayjs(from);
-            // else now
-            else fromDate = dayjs();
-        } catch (error) {
-            fromDate = dayjs();
-        }
+        // zod already guarantees a valid ISO instant.
+        const fromDate = dayjs(from);
 
         const company = await prisma.company.findUnique({
             where: { id: companyId },
@@ -155,16 +147,38 @@ export const POST = async (
         if (!company || !company.booking_setting)
             return NextResponse.json({ error: "Not found" }, { status: 404 });
 
-        const localStart = dayjs.tz(fromDate, company.timezone);
+        const daySettings = company.booking_setting.days_of_the_week;
+        // Company clock, so day-of-week and midnight are the company's.
+        let localFrom = fromDate.tz(company.timezone);
+
+        // First load only: move past closed days and days already past
+        // closing time, up to two weeks out.
+        if (skipClosedDays)
+            for (let i = 0; i < 14; i++) {
+                const setting = daySettings.find(
+                    (dow) =>
+                        dow.week_day ===
+                        getDayOfWeekByInt(localFrom.day()).label,
+                );
+                const closeAt =
+                    setting &&
+                    dayjs.tz(
+                        `${localFrom.format("YYYY-MM-DD")} ${setting.close_at}`,
+                        company.timezone,
+                    );
+
+                if (setting?.is_open && closeAt && localFrom.isBefore(closeAt))
+                    break;
+                localFrom = localFrom.add(1, "day").startOf("day");
+            }
+
         const availability = buildAvailabilityForDay(
-            localStart,
+            localFrom,
             company,
             company.booking_setting.allowed_jobs_per_window,
-            company.booking_setting?.days_of_the_week ?? [],
+            daySettings,
             company.bookings,
         );
-
-        console.log(availability);
 
         // if no availability return nothing
         if (availability.openTimeWindows.length === 0)
