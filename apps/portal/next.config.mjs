@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Overridable so `next build` can run without touching `.next`, which a
+    // running `next dev` owns. Building into it swaps out the dev server's
+    // chunks mid-session (e.g. "Cannot find module ./vendor-chunks/...").
+    //   NEXT_DIST_DIR=.next-build pnpm build
+    distDir: process.env.NEXT_DIST_DIR || ".next",
+
     transpilePackages: ["@homerepair/data", "@homerepair/utility"],
 
     // The portal is embedded in an <iframe> on customers' websites, so it
