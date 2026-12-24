@@ -57,11 +57,10 @@ type EndpointFunc = (
     },
 ) => Promise<Response>;
 
+// Only the path segment: companyIds arrive in the query string and are
+// parsed below. Declaring them here fails Next's route-type check.
 type OrganizationRouteContext = {
-    params: Promise<{
-        organizationId: OrganizationId;
-        companyIds: CompanyId[];
-    }>;
+    params: Promise<{ organizationId: OrganizationId }>;
 };
 
 const companyIdRequiment = z.object({
