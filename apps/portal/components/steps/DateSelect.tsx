@@ -3,7 +3,7 @@ import StepTemplate from "./StepTemplate";
 import styles from "./steps.module.css";
 import { ChevronLeftIcon, ChevronRightIcon } from "../icons";
 import { useClient, useFormContext } from "@/context/hooks";
-import { AvailabilityResult } from "@/models/Form";
+import { AvailabilityResult, apiBrandId } from "@/models/Form";
 import { dayjs, formatJobTimeInterval, type Dayjs } from "@homerepair/utility";
 
 // Times shown before "Show more" — three rows of the two-column grid.
@@ -95,8 +95,8 @@ const DateSelect = () => {
                             // The API wants nulls, not missing keys.
                             repairs: form.repairs.map((r) => ({
                                 companyServiceId: r.companyServiceId,
-                                brandId: r.brandId ?? null,
-                                symptomId: r.symptoms[0] ?? null,
+                                brandId: apiBrandId(r),
+                                symptomIds: r.symptoms,
                             })),
                             skipClosedDays,
                         }),
@@ -165,6 +165,12 @@ const DateSelect = () => {
                         <ChevronRightIcon className={styles.dayNavIcon} />
                     </button>
                 </div>
+            )}
+
+            {form.notice && (
+                <p className={styles.fieldError} role="alert">
+                    {form.notice}
+                </p>
             )}
 
             {/* Fixed minimum height across loading / empty / loaded, so

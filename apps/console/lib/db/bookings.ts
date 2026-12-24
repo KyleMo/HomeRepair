@@ -23,9 +23,13 @@ export const getBookings = async ({
         },
     };
 
-    if (from)
-        where.start_time = { gte: dayts(from).startOf("day").toISOString() };
-    if (to) where.start_time = { lte: dayts(to).endOf("day").toISOString() };
+    // Both bounds on one filter: assigning each separately let `to` replace
+    // `from`, so a range only ever applied its end date.
+    if (from || to)
+        where.start_time = {
+            ...(from && { gte: dayts(from).startOf("day").toISOString() }),
+            ...(to && { lte: dayts(to).endOf("day").toISOString() }),
+        };
     if (status && Array.isArray(status) && status.length > 0)
         where.status = { in: status };
     else if (status && typeof status === "string")
@@ -39,12 +43,20 @@ export const getBookings = async ({
             customer: {
                 select: { first_name: true, last_name: true, phone: true },
             },
-            company_service: {
-                select: { appliance_type: { select: { name: true } } },
-            },
-            appliance_brand: { select: { name: true } },
-            booking_symptoms: {
-                select: { symptom: { select: { name: true } } },
+            // A visit can cover several appliances, each with its own brand
+            // and symptoms.
+            repairs: {
+                orderBy: { created_at: "asc" },
+                select: {
+                    id: true,
+                    company_service: {
+                        select: { appliance_type: { select: { name: true } } },
+                    },
+                    appliance_brand: { select: { name: true } },
+                    symptoms: {
+                        select: { symptom: { select: { name: true } } },
+                    },
+                },
             },
         },
     });

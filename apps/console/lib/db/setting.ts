@@ -32,6 +32,7 @@ export const getCompanySettings = async (
             slug: company.slug,
             name: company.name,
             phone: company.phone,
+            email: company.email,
             timezone: company.timezone,
         },
         brand: {

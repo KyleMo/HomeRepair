@@ -82,10 +82,16 @@ export function formReducer(state: FormState, action: FormAction): FormState {
             return { ...state, arrivalConsent: action.arrivalConsent };
         case "set_availability_day":
             return { ...state, availabilityDay: action.day };
+        case "set_notice":
+            return { ...state, notice: action.notice };
+        case "set_booking":
+            return { ...state, booking: action.booking };
         case "set_selected_start_time":
             return {
                 ...state,
                 selectedStartTime: action.startTime,
+                // Picking a time answers any "pick another time" notice.
+                notice: action.startTime ? null : state.notice,
                 // Consent names the exact time, so a new time needs a new tick.
                 arrivalConsent:
                     action.startTime === state.selectedStartTime
@@ -130,6 +136,10 @@ export function formReducer(state: FormState, action: FormAction): FormState {
             };
         }
         case "back_step": {
+            // Once booked, there's nothing to go back and change; returning
+            // to Confirm would only let the customer book a second visit.
+            if (state.booking) return state;
+
             const currStep = allSteps[state.cursor.stepId];
             if (!currStep) return state;
 

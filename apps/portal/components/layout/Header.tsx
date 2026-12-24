@@ -9,7 +9,7 @@ type HeaderProps = {
 };
 
 const Header = ({ progress }: HeaderProps) => {
-    const { dispatch } = useFormContext();
+    const { form, dispatch } = useFormContext();
     const { company } = useClient();
     const closeModal = () => {
         window.parent.postMessage("close", "*");
@@ -24,13 +24,19 @@ const Header = ({ progress }: HeaderProps) => {
     return (
         <header className={styles.header}>
             <div className={styles.bar}>
-                <IconButton onClick={() => dispatch({ type: "back_step" })}>
-                    <ChevronLeftIcon
-                        viewBox="0 0 24 24"
-                        width={24}
-                        height={24}
-                    />
-                </IconButton>
+                {/* Hidden once booked (the reducer ignores back then too); the
+                    placeholder keeps the avatar and name from shifting left. */}
+                {form.booking ? (
+                    <span className={styles.backPlaceholder} aria-hidden />
+                ) : (
+                    <IconButton onClick={() => dispatch({ type: "back_step" })}>
+                        <ChevronLeftIcon
+                            viewBox="0 0 24 24"
+                            width={24}
+                            height={24}
+                        />
+                    </IconButton>
+                )}
                 <span className={styles.avatar} aria-hidden>
                     {avatarLetters}
                 </span>

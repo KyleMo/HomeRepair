@@ -1,33 +1,48 @@
 import { useState } from "react";
-import { useFormContext } from "../../context/hooks";
+import { useClient, useFormContext } from "../../context/hooks";
 import styles from "./steps.module.css";
 import Pill from "../generic/Pill";
 import TextInput from "../generic/TextInput";
 import StepTemplate from "./StepTemplate";
-import { ListItem } from "@/models/Form";
+import { ListItem, UNKNOWN_BRAND_ID } from "@/models/Form";
 
-const options: ListItem[] = [
-    { id: "1", label: "Whirpool" },
-    { id: "2", label: "Samsung" },
-    { id: "3", label: "LG" },
-    { id: "4", label: "GE" },
-    { id: "5", label: "Kenmore" },
-    { id: "6", label: "Maytag" },
-    { id: "7", label: "Speed Queen" },
-    { id: "8", label: "Not Sure" },
-];
+// Pills shown before the customer searches.
+const QUICK_PICK_COUNT = 8;
+
+const UNKNOWN_BRAND: ListItem = { id: UNKNOWN_BRAND_ID, label: "Not Sure" };
 
 const BrandSelection = () => {
+    const { brands: companyBrands, symptoms } = useClient();
     const { form, dispatch } = useFormContext();
     const repair = form.repairs.find((r) => r.id === form.cursor.repairId);
     const [search, setSearch] = useState<string>("");
+
+    // Real Brand rows (system + this company's), so the id saved on the
+    // repair is one the booking API accepts. "Not Sure" is always last.
+    const options: ListItem[] = [
+        ...companyBrands.map((b) => ({ id: b.id, label: b.name })),
+        UNKNOWN_BRAND,
+    ];
+    const quickPicks = [
+        ...options.filter((o) => o !== UNKNOWN_BRAND).slice(0, QUICK_PICK_COUNT),
+        UNKNOWN_BRAND,
+    ];
 
     if (!repair) {
         return <div>Please go back and select an item to repair</div>;
     }
 
     const handleBrandClick = (id?: string) => {
-        dispatch({ type: "update_repair", repair: { ...repair, brandId: id } });
+        // Brand-specific symptoms picked for a previous brand no longer
+        // apply (and the booking API would reject them).
+        const keptSymptoms = repair.symptoms.filter((symptomId) => {
+            const symptom = symptoms.find((s) => s.id === symptomId);
+            return !symptom?.brand_id || symptom.brand_id === id;
+        });
+        dispatch({
+            type: "update_repair",
+            repair: { ...repair, brandId: id, symptoms: keptSymptoms },
+        });
     };
     const triggerNextPage = () => {
         dispatch({ type: "next_step" });
@@ -90,7 +105,7 @@ const BrandSelection = () => {
                         {"Popular Brands".toUpperCase()}
                     </h4>
                     <div className={styles.flexWrapContainer}>
-                        {options.map((o) => {
+                        {quickPicks.map((o) => {
                             return (
                                 <Pill
                                     key={o.id}

@@ -1,34 +1,63 @@
-import { useFormContext } from "../../context/hooks";
+import { useState } from "react";
+import {
+    useClient,
+    useFormContext,
+    usePortalSession,
+} from "../../context/hooks";
 import { allSteps } from "../steps/registry";
 import styles from "./footer.module.css";
 
 const Footer = () => {
     const { form, dispatch } = useFormContext();
+    const { company } = useClient();
+    const { getSession } = usePortalSession();
+    // Held while a step's submit is in flight, so a double tap on
+    // "Confirm Booking" can't send two bookings.
+    const [submitting, setSubmitting] = useState(false);
     const step = allSteps[form.cursor.stepId];
 
     const isValid = step?.validate(form).success;
 
+    const handleContinue = async () => {
+        if (submitting) return;
+        if (step) {
+            const requirementsSatisfied = step.validate(form);
+            if (!requirementsSatisfied.success) {
+                console.warn(requirementsSatisfied.error);
+                return;
+            }
+
+            if (step.submit) {
+                setSubmitting(true);
+                try {
+                    const proceed = await step.submit(form, {
+                        companyId: company.id as string,
+                        sessionId: getSession()?.sessionId ?? null,
+                        dispatch,
+                    });
+                    if (!proceed) return;
+                } finally {
+                    setSubmitting(false);
+                }
+            }
+        }
+        dispatch({ type: "next_step" });
+    };
+
     return (
         <footer className={styles.footer}>
             <button
-                disabled={!isValid}
+                disabled={!isValid || submitting}
+                aria-busy={submitting}
                 className={styles.footerContinue}
-                onClick={() => {
-                    if (step) {
-                        const requirementsSatisfied = step.validate(form);
-                        if (!requirementsSatisfied.success) {
-                            console.warn(requirementsSatisfied.error);
-                            return;
-                        }
-                    }
-                    dispatch({ type: "next_step" });
-                }}
+                onClick={handleContinue}
             >
-                {step?.nextButtonText ?? "Next"}
+                {submitting ? "Booking…" : (step?.nextButtonText ?? "Next")}
             </button>
             {step?.canSkip && (
                 <button
                     className={styles.footerSkip}
+                    disabled={submitting}
                     onClick={() => {
                         dispatch({ type: "next_step" });
                     }}

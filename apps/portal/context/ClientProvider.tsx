@@ -1,5 +1,6 @@
 "use client";
 import {
+    PortalBrand,
     PortalCompany,
     PortalDoW,
     PortalService,
@@ -9,6 +10,7 @@ import { ReactNode, createContext } from "react";
 
 export const ClientContext = createContext<{
     company: PortalCompany;
+    brands: PortalBrand[];
     symptoms: PortalSymptom;
     services: PortalService;
     openDoW: PortalDoW;
@@ -16,6 +18,7 @@ export const ClientContext = createContext<{
 
 const ClientProvider = (props: {
     company: PortalCompany;
+    brands: PortalBrand[];
     children: ReactNode;
 }) => {
     const services = props.company.company_services;
@@ -26,6 +29,7 @@ const ClientProvider = (props: {
         <ClientContext.Provider
             value={{
                 company: props.company,
+                brands: props.brands,
                 services,
                 symptoms,
                 openDoW,

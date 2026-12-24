@@ -161,6 +161,7 @@ async function seedDev() {
             name: culverName,
             slug: slugify(culverName), // -> "culver-city-appliance-repair"
             status: "Active",
+            email: "office@culvercityappliance.example",
             organization_id: org.id,
             address_id: culverAddress.id,
         },

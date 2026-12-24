@@ -1,14 +1,12 @@
+import { buildStartTimes, resolveRepairDuration } from "@/lib/booking";
 import { prisma } from "@homerepair/data";
 import {
     buildAvailabilityForDay,
-    ceilToQuarterHour,
     dayjs,
     getDayOfWeekByInt,
 } from "@homerepair/utility";
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
-
-const SLOT_STEP_MINUTES = 15;
 
 const availabilityInputRequest = z.object({
     from: z.iso.datetime(),
@@ -16,55 +14,13 @@ const availabilityInputRequest = z.object({
         z.object({
             companyServiceId: z.string(),
             brandId: z.string().nullable(),
-            symptomId: z.string().nullable(),
+            // Every selected symptom: the slowest sets the visit length, and
+            // the book route resolves duration the same way.
+            symptomIds: z.array(z.string()),
         }),
     ),
     skipClosedDays: z.boolean(),
 });
-
-type DurationOverride = {
-    duration_minutes: number;
-    brand_id: string | null;
-    symptom_id: string | null;
-};
-
-/**
- * Most specific override wins:
- *   brand + symptom  >  symptom only  >  brand only  >  appliance default
- *
- * With several symptoms, each resolves on its own and the longest wins — the
- * visit has to cover the slowest problem.
- */
-const resolveRepairDuration = (
-    defaultMinutes: number,
-    overrides: DurationOverride[],
-    brandId: string | null,
-    symptomIds: string[],
-): number => {
-    const brandOnly = brandId
-        ? overrides.find((o) => o.brand_id === brandId && o.symptom_id === null)
-        : undefined;
-
-    if (symptomIds.length === 0)
-        return brandOnly?.duration_minutes ?? defaultMinutes;
-
-    const perSymptom = symptomIds.map((symptomId) => {
-        const match =
-            (brandId
-                ? overrides.find(
-                      (o) =>
-                          o.brand_id === brandId && o.symptom_id === symptomId,
-                  )
-                : undefined) ??
-            overrides.find(
-                (o) => o.brand_id === null && o.symptom_id === symptomId,
-            ) ??
-            brandOnly;
-        return match?.duration_minutes ?? defaultMinutes;
-    });
-
-    return Math.max(...perSymptom);
-};
 
 export const POST = async (
     _request: NextRequest,
@@ -208,22 +164,15 @@ export const POST = async (
                 service.appliance_type.default_job_duration_minutes,
                 service.duration_overrides,
                 repair.brandId,
-                repair.symptomId ? [repair.symptomId] : [],
+                repair.symptomIds,
             );
         }
 
-        const startTimes = availability.openTimeWindows.flatMap((tw) => {
-            const windowEnd = dayjs(tw.end);
-            const starts: string[] = [];
-            let t = ceilToQuarterHour(dayjs(tw.start).tz(company.timezone));
-
-            while (!t.add(totalMinutes, "minutes").isAfter(windowEnd)) {
-                starts.push(t.toISOString());
-                t = t.add(SLOT_STEP_MINUTES, "minutes");
-            }
-
-            return starts;
-        });
+        const startTimes = buildStartTimes(
+            availability.openTimeWindows,
+            totalMinutes,
+            company.timezone,
+        );
 
         return NextResponse.json({
             date: availability.date,

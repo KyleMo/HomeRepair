@@ -76,3 +76,9 @@
     border-radius: 0 2px 2px 0;
     transition: width 0.3s ease;
 }
+
+/* Stands in for the back button once booked: 24px icon + 3px padding a side. */
+.backPlaceholder {
+    flex: none;
+    width: 30px;
+}

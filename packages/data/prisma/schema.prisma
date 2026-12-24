@@ -46,6 +46,8 @@ model Company {
   name     String
   timezone String       @default("America/Los_Angeles") // IANA identifier
   phone    String?
+  // Where customers' replies to booking confirmations go (Reply-To).
+  email    String?
 
   address_id String
   address    CompanyAddress @relation(fields: [address_id], references: [id])

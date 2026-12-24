@@ -6,16 +6,14 @@ import { CheckIcon } from "../icons";
 
 const Success = () => {
     const { form } = useFormContext();
-    const { customerDetail, availability, selectedStartTime, repairs } = form;
+    const { customerDetail, booking, repairs } = form;
     const email = customerDetail.email.trim();
 
-    // Company's clock — the visit happens there, whatever the viewer's zone.
-    const timezone = availability?.timezone;
-    const start = selectedStartTime ? dayjs(selectedStartTime) : null;
-    const end =
-        start && availability
-            ? start.add(availability.durationMinutes, "minute")
-            : null;
+    // What the server saved, not what the picker showed. Company's clock —
+    // the visit happens there, whatever the viewer's zone.
+    const timezone = booking?.timezone;
+    const start = booking ? dayjs(booking.startTime) : null;
+    const end = booking ? dayjs(booking.endTime) : null;
 
     const { address } = customerDetail;
     const addressLabel =
