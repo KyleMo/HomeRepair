@@ -1,6 +1,10 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { BookingStatus, PrismaClient } from "./generated/client/index.js";
+import {
+    BookingStatus,
+    PrismaClient,
+    RepairPhotoKind,
+} from "./generated/client/index.js";
 import { slugify } from "@homerepair/utility";
 import bcrypt from "bcryptjs";
 
@@ -746,6 +750,29 @@ async function seedDev() {
                         company_service_id: svcRefrigerator.id,
                         appliance_brand_id: samsung.id,
                         duration_minutes: 120,
+                        // Keys under samples/ resolve to the console's
+                        // public/ folder until real uploads exist (see
+                        // apps/console/lib/photos.ts).
+                        photos: {
+                            create: [
+                                {
+                                    kind: RepairPhotoKind.ModelTag,
+                                    storage_key: "samples/model-image.jpg",
+                                    content_type: "image/jpeg",
+                                },
+                                {
+                                    kind: RepairPhotoKind.Problem,
+                                    storage_key: "samples/problem-ice-maker.svg",
+                                    content_type: "image/svg+xml",
+                                },
+                                {
+                                    kind: RepairPhotoKind.Problem,
+                                    storage_key: "samples/problem-frost.svg",
+                                    content_type: "image/svg+xml",
+                                    sort: 1,
+                                },
+                            ],
+                        },
                         // A repair can carry more than one symptom.
                         symptoms: {
                             create: [

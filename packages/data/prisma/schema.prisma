@@ -274,6 +274,7 @@ model BookingRepair {
 
   duration_minutes Int // snapshot of the estimate at booking time
   symptoms         RepairSymptom[]
+  photos           RepairPhoto[]
 
   @@index([company_booking_id])
   @@map("booking_repairs")
@@ -324,6 +325,33 @@ model BookingAttemptStep {
 
   @@unique([company_booking_attempt_id, sequence])
   @@map("booking_attempt_steps")
+}
+
+enum RepairPhotoKind {
+  ModelTag // the appliance's model/serial tag
+  Problem // the fault itself: a leak, an error code, a broken part
+}
+
+// A photo the customer took while booking. A repair can have several of each
+// kind (a retaken tag, a few shots of a leak). The portal upload isn't built yet.
+model RepairPhoto {
+  id         String   @id @default(cuid())
+  created_at DateTime @default(now())
+
+  booking_repair_id String
+  booking_repair    BookingRepair @relation(fields: [booking_repair_id], references: [id], onDelete: Cascade)
+
+  kind         RepairPhotoKind
+  // Object path in the (private) bucket, not a URL: the console signs a
+  // short-lived URL when a photo is opened, so changing storage providers
+  // never leaves stale links behind.
+  storage_key  String
+  content_type String
+  // Display order within a repair and kind.
+  sort         Int             @default(0)
+
+  @@index([booking_repair_id])
+  @@map("repair_photos")
 }
 
 model RepairSymptom {
