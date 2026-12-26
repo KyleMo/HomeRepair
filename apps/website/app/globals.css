@@ -1,0 +1,203 @@
+/*
+ * Tailwind v4 entry: config lives here (no tailwind.config.js).
+ * Ported from the Lovable design. Fonts are self-hosted by next/font in
+ * app/layout.tsx, which sets the --font-inter variable used below.
+ */
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-teal-50: var(--teal-50);
+  --color-teal-200: var(--teal-200);
+  --color-teal-400: var(--teal-400);
+  --color-teal-600: var(--teal-600);
+  --color-teal-800: var(--teal-800);
+  --color-ink: var(--ink);
+  --color-muted-light: var(--muted-light);
+  --color-surface: var(--surface);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* FirstFix brand ramp. Use these steps only; do not add intermediate shades. */
+  --teal-50: oklch(0.9535 0.023 172.86); /* #E1F5EE */
+  --teal-200: oklch(0.814 0.0583 172.29); /* #9CCFBE */
+  --teal-400: oklch(
+    0.6672 0.0986 170.79
+  ); /* #4BA88C, graphics only, never text */
+  --teal-600: oklch(0.4809 0.0908 170.11); /* #0F6E56 */
+  --teal-800: oklch(0.3863 0.0703 173.85); /* #085041 */
+  --ink: oklch(0.2291 0.021 174.53); /* #12201C */
+  --muted-ink: oklch(0.4991 0.0154 178.96); /* #5A6663 */
+  --muted-light: oklch(0.6953 0.0283 172.47); /* #8CA39B */
+  --surface: oklch(0.9654 0.0025 165.08); /* #F2F4F3 */
+
+  --background: oklch(1 0 0);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: var(--teal-600);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--teal-50);
+  --secondary-foreground: var(--teal-800);
+  --muted: var(--surface);
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--teal-50);
+  --accent-foreground: var(--teal-800);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: var(--teal-200);
+  --input: var(--teal-200);
+  --ring: var(--teal-600);
+  --chart-1: var(--teal-600);
+  --chart-2: var(--teal-400);
+  --chart-3: var(--teal-800);
+  --chart-4: var(--teal-200);
+  --chart-5: var(--ink);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--teal-600);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--teal-50);
+  --sidebar-accent-foreground: var(--teal-800);
+  --sidebar-border: var(--teal-200);
+  --sidebar-ring: var(--teal-600);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--teal-600);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * Booking card expand/collapse (components/booking-preview.tsx), matching the
+ * console's MUI <Collapse>. Browsers that can animate to `height: auto`
+ * (interpolate-size + ::details-content) slide it open and shut; the rest
+ * still fade the details in, and just snap shut.
+ */
+.booking-details {
+  interpolate-size: allow-keywords;
+}
+
+.booking-details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 250ms ease,
+    content-visibility 250ms allow-discrete;
+}
+
+.booking-details[open]::details-content {
+  height: auto;
+}
+
+.booking-details[open] > dl {
+  animation: booking-details-in 250ms ease;
+}
+
+@keyframes booking-details-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

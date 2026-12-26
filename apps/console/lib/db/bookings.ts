@@ -3,6 +3,7 @@ import { CompanyId } from "@/types/organization";
 import { Prisma, prisma } from "@homerepair/data";
 import z from "zod";
 import dayts from "../dayjs";
+import { resolvePhotoUrl } from "../photos";
 
 const MAX_BOOKINGS = 200;
 
@@ -35,7 +36,7 @@ export const getBookings = async ({
     else if (status && typeof status === "string")
         where.status = { in: [status] };
 
-    return prisma.companyBooking.findMany({
+    const bookings = await prisma.companyBooking.findMany({
         where,
         orderBy: { start_time: "asc" },
         take: Math.min(limit, MAX_BOOKINGS),
@@ -53,6 +54,10 @@ export const getBookings = async ({
                         select: { appliance_type: { select: { name: true } } },
                     },
                     appliance_brand: { select: { name: true } },
+                    photos: {
+                        orderBy: [{ kind: "asc" }, { sort: "asc" }],
+                        select: { id: true, kind: true, storage_key: true },
+                    },
                     symptoms: {
                         select: { symptom: { select: { name: true } } },
                     },
@@ -60,4 +65,25 @@ export const getBookings = async ({
             },
         },
     });
+
+    // Swap each photo's storage key for a URL the browser can load. Keys
+    // never leave the server.
+    return Promise.all(
+        bookings.map(async (booking) => ({
+            ...booking,
+            repairs: await Promise.all(
+                booking.repairs.map(async ({ photos, ...repair }) => ({
+                    ...repair,
+                    photos: (
+                        await Promise.all(
+                            photos.map(async ({ storage_key, ...photo }) => ({
+                                ...photo,
+                                url: await resolvePhotoUrl(storage_key),
+                            })),
+                        )
+                    ).flatMap((p) => (p.url ? [{ ...p, url: p.url }] : [])),
+                })),
+            ),
+        })),
+    );
 };
