@@ -1,5 +1,5 @@
 /* Compact rounded label / chip. Neutral by default, with brand/accent/outline
-   variants and an optional dismiss button. Built on the --hr design tokens. */
+   variants and an optional dismiss button. Built on the --ff design tokens. */
 .pill {
     display: inline-flex;
     align-items: center;
