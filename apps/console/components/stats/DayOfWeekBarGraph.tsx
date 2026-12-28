@@ -1,6 +1,6 @@
 "use client";
 
-import { daysOfWeek } from "@homerepair/utility";
+import { daysOfWeek } from "@firstfix/utility";
 import { Box, Stack, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 

@@ -25,17 +25,6 @@ const PortalForm = () => {
             <Header progress={form.progress} />
             <step.Component />
             {step.hasFooter && <Footer />}
-            <div
-                style={{
-                    position: "fixed",
-                    fontSize: 10,
-                    marginLeft: 10,
-                    bottom: 5,
-                    left: 5,
-                }}
-            >
-                Powered by DoorStep
-            </div>
         </>
     );
 };

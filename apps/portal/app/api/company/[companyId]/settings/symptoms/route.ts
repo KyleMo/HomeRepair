@@ -1,4 +1,4 @@
-import { Prisma, prisma } from "@homerepair/data";
+import { Prisma, prisma } from "@firstfix/data";
 import { NextRequest, NextResponse } from "next/server";
 
 /** Branding changes rarely, so every embed load shouldn't cost a query. */

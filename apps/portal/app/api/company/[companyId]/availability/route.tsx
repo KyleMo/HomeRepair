@@ -1,10 +1,10 @@
 import { buildStartTimes, resolveRepairDuration } from "@/lib/booking";
-import { prisma } from "@homerepair/data";
+import { prisma } from "@firstfix/data";
 import {
     buildAvailabilityForDay,
     dayjs,
     getDayOfWeekByInt,
-} from "@homerepair/utility";
+} from "@firstfix/utility";
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
 

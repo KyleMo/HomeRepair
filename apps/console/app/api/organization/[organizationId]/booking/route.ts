@@ -2,7 +2,7 @@ import { withOrgAccess } from "@/lib/api";
 import { getBookings } from "@/lib/db/bookings";
 import { queryParamterAccumulater } from "@/lib/db/get";
 import { bookingQuerySchema } from "@/types/booking";
-import { groupBookingsByDate } from "@homerepair/utility";
+import { groupBookingsByDate } from "@firstfix/utility";
 import { NextResponse } from "next/server";
 
 export const GET = withOrgAccess(

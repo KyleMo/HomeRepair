@@ -5,7 +5,9 @@
  *
  *   <script src="https://portal.example.com/loader.js"
  *           data-client-id="abc123" defer></script>
- *   <div id="homerepair-portal"></div>
+ *   <div id="firstfix-portal"></div>
+ *
+ * then show or hide it with `window.ff.open()`.
  *
  * It finds the mount point and injects the portal iframe.
  *
@@ -18,9 +20,9 @@ interface ResizeMessage {
     height: number;
 }
 
-const iframeId = "doorstep-portal-iframe";
+const iframeId = "firstfix-portal-iframe";
 
-class HomeRepair {
+class FirstFix {
     open() {
         const iframe = document.getElementById(iframeId);
         if (!iframe) {
@@ -37,7 +39,7 @@ class HomeRepair {
     }
 }
 
-(window as any).homerepair = new HomeRepair();
+(window as any).ff = new FirstFix();
 
 (function () {
     const script = document.currentScript as HTMLScriptElement | null;
@@ -50,16 +52,16 @@ class HomeRepair {
     const origin = new URL(script.src).origin;
 
     function mount(): void {
-        const container = document.getElementById("homerepair-portal");
+        const container = document.getElementById("firstfix-portal");
         if (!container) {
             console.error(
-                "[portal] no element with id 'homerepair-portal' found",
+                "[portal] no element with id 'firstfix-portal' found",
             );
             return;
         }
 
         const iframe = document.createElement("iframe");
-        iframe.id = "doorstep-portal-iframe";
+        iframe.id = iframeId;
         iframe.src = origin + "/?clientId=" + encodeURIComponent(clientId!);
         iframe.style.border = "0";
         iframe.style.width = "100vw";
@@ -77,7 +79,7 @@ class HomeRepair {
 
         window.addEventListener("message", (event: MessageEvent) => {
             if (event.origin !== origin) return;
-            if (event.data === "close") (window as any).homerepair.open();
+            if (event.data === "close") (window as any).ff.open();
         });
     }
 

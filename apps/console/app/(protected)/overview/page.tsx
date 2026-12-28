@@ -1,5 +1,5 @@
 "use client";
-import { greetingByTimeOfDay } from "@homerepair/utility/client";
+import { greetingByTimeOfDay } from "@firstfix/utility/client";
 import {
     Box,
     Button,

@@ -1,4 +1,4 @@
-import { prisma } from "@homerepair/data";
+import { prisma } from "@firstfix/data";
 import bcrypt from "bcryptjs";
 import { AuthOptions, Session, getServerSession } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";

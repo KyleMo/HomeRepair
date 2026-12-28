@@ -5,7 +5,7 @@ import {
     PrismaClient,
     RepairPhotoKind,
 } from "./generated/client/index.js";
-import { slugify } from "@homerepair/utility";
+import { slugify } from "@firstfix/utility";
 import bcrypt from "bcryptjs";
 
 const envConnectionString = process.env.DATABASE_URL;

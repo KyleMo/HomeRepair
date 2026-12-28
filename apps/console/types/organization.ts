@@ -1,4 +1,4 @@
-import { Company, Organization } from "@homerepair/data/types";
+import { Company, Organization } from "@firstfix/data/types";
 import z from "zod";
 
 export type OrganizationWithCompanies = Organization & { companies: Company[] };

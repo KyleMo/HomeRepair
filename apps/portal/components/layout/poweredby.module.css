@@ -1,0 +1,41 @@
+/* FirstFix brand colors, deliberately not the shop's theme tokens. */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 auto;
+    padding: 3px 10px 3px 6px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e6e9e7;
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.mark {
+    display: block;
+    flex-shrink: 0;
+}
+
+/* muted-ink: 5.7:1 on white */
+.label {
+    color: #5a6663;
+    font-weight: 400;
+}
+
+.wordmark {
+    font-size: 12px;
+    letter-spacing: -0.025em;
+}
+
+.first {
+    color: #5a6663;
+    font-weight: 500;
+}
+
+/* ink */
+.fix {
+    color: #12201c;
+    font-weight: 700;
+}

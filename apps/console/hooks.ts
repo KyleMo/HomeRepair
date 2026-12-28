@@ -7,7 +7,7 @@ import type {
     HoursSettings,
     SettingsPatch,
 } from "@/types/setting";
-import type { Weekday } from "@homerepair/data/types";
+import type { Weekday } from "@firstfix/data/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Session } from "next-auth";
 import { useSession } from "next-auth/react";

@@ -4,7 +4,7 @@ import styles from "./steps.module.css";
 import { ChevronLeftIcon, ChevronRightIcon } from "../icons";
 import { useClient, useFormContext } from "@/context/hooks";
 import { AvailabilityResult, apiBrandId } from "@/models/Form";
-import { dayjs, formatJobTimeInterval, type Dayjs } from "@homerepair/utility";
+import { dayjs, formatJobTimeInterval, type Dayjs } from "@firstfix/utility";
 
 // Times shown before "Show more" — three rows of the two-column grid.
 const COLLAPSED_SLOT_COUNT = 6;

@@ -5,7 +5,7 @@
     height: 25px;
     border-radius: 15px;
     outline: none;
-    border: 2px solid var(--ds-color-primary);
+    border: 2px solid var(--ff-color-primary);
     font-weight: 500;
     font-family: inherit;
 }

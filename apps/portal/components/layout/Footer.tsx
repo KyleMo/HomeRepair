@@ -5,6 +5,7 @@ import {
     usePortalSession,
 } from "../../context/hooks";
 import { allSteps } from "../steps/registry";
+import PoweredBy from "./PoweredBy";
 import styles from "./footer.module.css";
 
 const Footer = () => {
@@ -46,25 +47,28 @@ const Footer = () => {
 
     return (
         <footer className={styles.footer}>
-            <button
-                disabled={!isValid || submitting}
-                aria-busy={submitting}
-                className={styles.footerContinue}
-                onClick={handleContinue}
-            >
-                {submitting ? "Booking…" : (step?.nextButtonText ?? "Next")}
-            </button>
-            {step?.canSkip && (
+            <div className={styles.actions}>
                 <button
-                    className={styles.footerSkip}
-                    disabled={submitting}
-                    onClick={() => {
-                        dispatch({ type: "next_step" });
-                    }}
+                    disabled={!isValid || submitting}
+                    aria-busy={submitting}
+                    className={styles.footerContinue}
+                    onClick={handleContinue}
                 >
-                    Skip
+                    {submitting ? "Booking…" : (step?.nextButtonText ?? "Next")}
                 </button>
-            )}
+                {step?.canSkip && (
+                    <button
+                        className={styles.footerSkip}
+                        disabled={submitting}
+                        onClick={() => {
+                            dispatch({ type: "next_step" });
+                        }}
+                    >
+                        Skip
+                    </button>
+                )}
+            </div>
+            <PoweredBy />
         </footer>
     );
 };

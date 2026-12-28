@@ -9,7 +9,7 @@ import FilterChip from "@/components/FilterChip";
 import BookingDateContainer from "./BookingDateContainer";
 import { BOOKING_STATUSES, BookingsResponse } from "@/types/booking";
 import dayts from "@/lib/dayjs";
-import { BookingStatus } from "@homerepair/data";
+import { BookingStatus } from "@firstfix/data";
 
 const FILTER_CHIPS = ["All", ...BOOKING_STATUSES];
 

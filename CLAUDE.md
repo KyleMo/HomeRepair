@@ -13,7 +13,7 @@ It is deliberately **not** field service management software — no invoicing, d
 **Two audiences. Do not confuse them:**
 
 - **The customer (B2B):** appliance repair shop owners, 1–10 technicians. Non-technical, busy, skeptical of software, frequently reading email on a phone between jobs. The FirstFix brand is for them.
-- **The end user:** a stressed homeowner on a phone next to a leaking washer. They **never see FirstFix branding** — the booking widget is white-labeled with each shop's own logo and colors.
+- **The end user:** a stressed homeowner on a phone next to a leaking washer. The booking widget is white-labeled with each shop's own logo and colors; the only FirstFix branding they see is the small "Powered by FirstFix" badge under the footer buttons.
 
 Domain: `usefirstfix.com`. The name is one word, two capitals: **FirstFix**. Never "First Fix", "Firstfix", or "FIRSTFIX".
 
@@ -32,7 +32,7 @@ A pnpm + Turbo monorepo. Each app has its own look; this guide's brand rules app
 
 - **Website:** follows everything below.
 - **Console:** uses the same teal ramp, but keeps its own font (Manrope) and MUI theme values. Don't migrate it to Inter or to the website's greys. Its theme is the source of truth for console colors.
-- **Portal:** does **not** use FirstFix branding. Colors and logo come from the shop's settings (`DEFAULT_COMPANY_BRANDING` when unset).
+- **Portal:** does **not** use FirstFix branding, with one exception: the "Powered by FirstFix" badge (`apps/portal/components/layout/PoweredBy.tsx`), which uses the raster mark, the Inter wordmark and fixed brand colors on its own white chip. Everything else (colors, logo) comes from the shop's settings (`DEFAULT_COMPANY_BRANDING` when unset).
 - **Transactional email sent by FirstFix itself** follows the website rules.
 
 ---

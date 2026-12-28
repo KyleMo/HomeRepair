@@ -4,8 +4,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--ds-space-3);
-    padding: var(--ds-space-6) 32px;
+    gap: var(--ff-space-3);
+    padding: var(--ff-space-6) 32px;
     text-align: center;
 }
 
@@ -17,31 +17,31 @@
 
 .message {
     margin: 0;
-    color: var(--ds-color-text-muted);
+    color: var(--ff-color-text-muted);
 }
 
 /* Big tap target — on a phone this is the whole point of the screen. */
 .callButton {
     display: inline-flex;
     align-items: center;
-    gap: var(--ds-space-2);
-    margin-top: var(--ds-space-2);
-    padding: var(--ds-space-3) var(--ds-space-5);
+    gap: var(--ff-space-2);
+    margin-top: var(--ff-space-2);
+    padding: var(--ff-space-3) var(--ff-space-5);
     border-radius: 999px;
-    background: var(--ds-color-primary);
-    color: var(--ds-color-button-text);
+    background: var(--ff-color-primary);
+    color: var(--ff-color-button-text);
     font-weight: 600;
     font-size: 1.05rem;
     text-decoration: none;
 }
 
 .callButton:hover {
-    background: var(--ds-color-primary-strong);
+    background: var(--ff-color-primary-strong);
 }
 
 .callButton:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px var(--ds-color-focus-ring);
+    box-shadow: 0 0 0 3px var(--ff-color-focus-ring);
 }
 
 .callIcon {

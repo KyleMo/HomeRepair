@@ -1,5 +1,5 @@
 import Stack from "@mui/material/Stack";
-import { formatBookingDate } from "@homerepair/utility/client";
+import { formatBookingDate } from "@firstfix/utility/client";
 import { Typography } from "@mui/material";
 import BookingCard from "./BookingCard";
 import { CompanyBookingDay } from "@/types/booking";

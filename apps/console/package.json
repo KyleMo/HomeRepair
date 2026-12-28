@@ -1,5 +1,5 @@
 {
-    "name": "@homerepair/console",
+    "name": "@firstfix/console",
     "version": "0.0.1",
     "private": true,
     "scripts": {
@@ -11,8 +11,8 @@
     "dependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
-        "@homerepair/data": "workspace:*",
-        "@homerepair/utility": "workspace:*",
+        "@firstfix/data": "workspace:*",
+        "@firstfix/utility": "workspace:*",
         "@mui/icons-material": "^9.2.0",
         "@mui/material": "^9.2.0",
         "@next/env": "^16.2.12",

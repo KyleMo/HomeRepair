@@ -1,5 +1,5 @@
 {
-    "name": "@homerepair/utility",
+    "name": "@firstfix/utility",
     "version": "0.0.1",
     "private": true,
     "type": "module",
@@ -15,7 +15,7 @@
     "author": "",
     "license": "ISC",
     "dependencies": {
-        "@homerepair/data": "workspace:*",
+        "@firstfix/data": "workspace:*",
         "dayjs": "^1.11.23",
         "server-only": "^0.0.1"
     }

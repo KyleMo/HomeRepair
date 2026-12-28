@@ -10,9 +10,9 @@ import Availability from "./Availability";
 import CardContainer from "@/components/CardContainer";
 
 const NAV_OPTIONS = [
-    { id: "hr_branding", label: "Branding & colors" },
-    //{ id: "hr_tech", label: "Technicians" },
-    { id: "hr_hours", label: "Hours & availability" },
+    { id: "ff_branding", label: "Branding & colors" },
+    //{ id: "ff_tech", label: "Technicians" },
+    { id: "ff_hours", label: "Hours & availability" },
 ];
 
 const Settings = () => {
@@ -121,7 +121,7 @@ const Settings = () => {
             ) : (
                 draft && (
                     <>
-                        {page === "hr_branding" && (
+                        {page === "ff_branding" && (
                             <Brand
                                 company={draft.company}
                                 brand={draft.brand}
@@ -129,7 +129,7 @@ const Settings = () => {
                                 onBrandChange={updateBrand}
                             />
                         )}
-                        {page === "hr_hours" && (
+                        {page === "ff_hours" && (
                             <Availability
                                 hours={draft.hours}
                                 onHoursChange={updateHours}

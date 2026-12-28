@@ -11,8 +11,8 @@ const PortalBase = ({
 }>) => {
     return (
         <main
-            // ds-theme redeclares the derived tokens against these overrides.
-            className={`${styles.portal} ds-theme`}
+            // ff-theme redeclares the derived tokens against these overrides.
+            className={`${styles.portal} ff-theme`}
             style={brandSettings ? brandThemeVars(brandSettings) : undefined}
         >
             {children}

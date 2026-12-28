@@ -1,5 +1,5 @@
 import { PortalService } from "@/models/Settings";
-import { prisma } from "@homerepair/data";
+import { prisma } from "@firstfix/data";
 
 /// If a company service row doesn't exist, then a company doesn't offer that service
 export const getCompanyServices = async (clientId: string) => {

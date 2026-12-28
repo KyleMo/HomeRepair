@@ -8,8 +8,8 @@ export default function PortalPreview() {
             <div>
                 <button
                     onClick={() => {
-                        if (window && (window as any).homerepair) {
-                            (window as any).homerepair.open();
+                        if (window && (window as any).ff) {
+                            (window as any).ff.open();
                         }
                     }}
                 >
@@ -22,7 +22,7 @@ export default function PortalPreview() {
                     data-client-id="kyles_company_1"
                     defer
                 />
-                <div id="homerepair-portal"></div>
+                <div id="firstfix-portal"></div>
             </div>
         </main>
     );
