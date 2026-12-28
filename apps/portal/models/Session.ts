@@ -18,8 +18,8 @@ export type SessionRecordPayload = {
     steps: AttemptStepEvent[];
 };
 
-type LocalStorageSessionKey = "ds_session_id";
-export const localStorageSessionKey: LocalStorageSessionKey = "ds_session_id";
+type LocalStorageSessionKey = "ff_session_id";
+export const localStorageSessionKey: LocalStorageSessionKey = "ff_session_id";
 export type LocalSession = {
     clientId: string;
     sessionId: string;

@@ -3,8 +3,8 @@ import {
     OrganizationId,
     OrganizationWithCompanies,
 } from "@/types/organization";
-import { Company, prisma } from "@homerepair/data";
-import { Result } from "@homerepair/utility/types";
+import { Company, prisma } from "@firstfix/data";
+import { Result } from "@firstfix/utility/types";
 
 export const userCanAccessCompany = async (
     email: string,

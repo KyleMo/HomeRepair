@@ -1,6 +1,6 @@
 import { bookingQuerySchema } from "@/types/booking";
 import { CompanyId } from "@/types/organization";
-import { Prisma, prisma } from "@homerepair/data";
+import { Prisma, prisma } from "@firstfix/data";
 import z from "zod";
 import dayts from "../dayjs";
 import { resolvePhotoUrl } from "../photos";

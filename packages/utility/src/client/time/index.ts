@@ -6,7 +6,7 @@ import type {
     CompanyBookingSetting,
     DayOfWeekSetting,
     Weekday,
-} from "@homerepair/data";
+} from "@firstfix/data";
 import { IsoString, JobWindow } from "../../types";
 
 type Greeting = "Good Morning" | "Good Afternoon" | "Good Evening";

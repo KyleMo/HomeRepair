@@ -7,8 +7,8 @@ const nextConfig = {
     distDir: process.env.NEXT_DIST_DIR || ".next",
 
     // Compile the shared packages' TypeScript source directly —
-    // no separate build step needed for @homerepair workspace packages.
-    transpilePackages: ["@homerepair/data", "@homerepair/utility"],
+    // no separate build step needed for @firstfix workspace packages.
+    transpilePackages: ["@firstfix/data", "@firstfix/utility"],
 };
 
 export default nextConfig;

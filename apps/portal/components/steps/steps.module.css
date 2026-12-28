@@ -25,15 +25,15 @@
 }
 
 .muteText {
-    color: var(--ds-color-text-muted);
+    color: var(--ff-color-text-muted);
 }
 
 /* Label + input + hint, stacked. */
 .field {
     display: flex;
     flex-direction: column;
-    gap: var(--ds-space-1);
-    margin-top: var(--ds-space-2);
+    gap: var(--ff-space-1);
+    margin-top: var(--ff-space-2);
 }
 
 .fieldLabel {
@@ -43,7 +43,7 @@
 
 .fieldHint {
     font-size: 0.8rem;
-    color: var(--ds-color-text-muted);
+    color: var(--ff-color-text-muted);
 }
 
 .fieldError {
@@ -58,8 +58,8 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: var(--ds-space-2);
-    margin: var(--ds-space-4) 0 var(--ds-space-2);
+    gap: var(--ff-space-2);
+    margin: var(--ff-space-4) 0 var(--ff-space-2);
 }
 
 .successBadge {
@@ -68,9 +68,9 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: var(--ds-color-selected-fill);
-    color: var(--ds-color-primary);
-    box-shadow: 0 0 0 6px var(--ds-color-primary-subtle);
+    background: var(--ff-color-selected-fill);
+    color: var(--ff-color-primary);
+    box-shadow: 0 0 0 6px var(--ff-color-primary-subtle);
 }
 
 .successIcon {
@@ -81,27 +81,27 @@
 .successMessage {
     margin: 0;
     font-size: 1rem;
-    color: var(--ds-color-text-muted);
+    color: var(--ff-color-text-muted);
 }
 
 /* Same outline as .timeSlot / .consent so the flow reads as one set. */
 .summary {
-    margin: var(--ds-space-3) 0 0;
+    margin: var(--ff-space-3) 0 0;
     border: 1.5px solid
-        color-mix(in srgb, var(--ds-color-text) 25%, var(--ds-color-border));
-    border-radius: var(--ds-radius-md);
-    background: var(--ds-color-surface);
+        color-mix(in srgb, var(--ff-color-text) 25%, var(--ff-color-border));
+    border-radius: var(--ff-radius-md);
+    background: var(--ff-color-surface);
 }
 
 .summaryRow {
     display: grid;
     grid-template-columns: 5.5rem 1fr;
-    gap: var(--ds-space-3);
-    padding: var(--ds-space-3);
+    gap: var(--ff-space-3);
+    padding: var(--ff-space-3);
 }
 
 .summaryRow + .summaryRow {
-    border-top: 1px solid var(--ds-color-border);
+    border-top: 1px solid var(--ff-color-border);
 }
 
 .summaryLabel {
@@ -109,7 +109,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--ds-color-text-muted);
+    color: var(--ff-color-text-muted);
     padding-top: 2px;
 }
 
@@ -121,31 +121,31 @@
 }
 
 .successFootnote {
-    margin: var(--ds-space-3) 0 var(--ds-space-5);
+    margin: var(--ff-space-3) 0 var(--ff-space-5);
     text-align: center;
     font-size: 0.85rem;
-    color: var(--ds-color-text-muted);
+    color: var(--ff-color-text-muted);
 }
 
 /* Whole row is the click target, not just the box. */
 .consent {
     display: flex;
     align-items: flex-start;
-    gap: var(--ds-space-3);
-    margin-top: var(--ds-space-4);
-    padding: var(--ds-space-3);
+    gap: var(--ff-space-3);
+    margin-top: var(--ff-space-4);
+    padding: var(--ff-space-3);
     border: 1.5px solid
-        color-mix(in srgb, var(--ds-color-text) 25%, var(--ds-color-border));
-    border-radius: var(--ds-radius-md);
-    background: var(--ds-color-surface);
+        color-mix(in srgb, var(--ff-color-text) 25%, var(--ff-color-border));
+    border-radius: var(--ff-radius-md);
+    background: var(--ff-color-surface);
     font-size: 0.9rem;
     line-height: 1.4;
     cursor: pointer;
 }
 
 .consent:has(input:checked) {
-    border-color: var(--ds-color-primary);
-    background: var(--ds-color-selected-fill);
+    border-color: var(--ff-color-primary);
+    background: var(--ff-color-selected-fill);
 }
 
 .consentCheckbox {
@@ -153,7 +153,7 @@
     width: 20px;
     height: 20px;
     margin: 1px 0 0;
-    accent-color: var(--ds-color-primary);
+    accent-color: var(--ff-color-primary);
     cursor: pointer;
 }
 
@@ -163,7 +163,7 @@
     padding: 2px 4px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--ds-space-3);
+    gap: var(--ff-space-3);
     overflow: auto;
     height: 100%;
 }
@@ -176,13 +176,13 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: var(--ds-space-2);
-    padding: var(--ds-space-4);
+    gap: var(--ff-space-2);
+    padding: var(--ff-space-4);
     min-height: 128px;
     text-align: left;
-    background: var(--ds-color-surface);
-    border: 1px solid var(--ds-color-border);
-    border-radius: var(--ds-radius-md);
+    background: var(--ff-color-surface);
+    border: 1px solid var(--ff-color-border);
+    border-radius: var(--ff-radius-md);
     cursor: pointer;
     transition:
         border-color 0.15s ease,
@@ -191,13 +191,13 @@
 }
 
 .card:hover {
-    border-color: var(--ds-color-primary);
+    border-color: var(--ff-color-primary);
 }
 
 .card:focus-visible {
     outline: none;
-    border-color: var(--ds-color-primary);
-    box-shadow: 0 0 0 3px var(--ds-color-focus-ring);
+    border-color: var(--ff-color-primary);
+    box-shadow: 0 0 0 3px var(--ff-color-focus-ring);
 }
 
 .card:active {
@@ -205,19 +205,19 @@
 }
 
 .card[aria-pressed="true"] {
-    border-color: var(--ds-color-primary);
-    background: var(--ds-color-selected-fill);
+    border-color: var(--ff-color-primary);
+    background: var(--ff-color-selected-fill);
     box-shadow:
-        0 0 0 1px var(--ds-color-primary),
-        0 6px 16px var(--ds-color-focus-ring);
+        0 0 0 1px var(--ff-color-primary),
+        0 6px 16px var(--ff-color-focus-ring);
 }
 
 .card[aria-pressed="true"] .label {
-    color: var(--ds-color-selected-text);
+    color: var(--ff-color-selected-text);
 }
 
 .iconWrap {
-    color: var(--ds-color-primary-strong);
+    color: var(--ff-color-primary-strong);
 }
 
 .icon {
@@ -229,7 +229,7 @@
 .label {
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--ds-color-text);
+    color: var(--ff-color-text);
     line-height: 1.2;
 }
 
@@ -256,8 +256,8 @@
     list-style: none;
     margin: 4px 0 0;
     padding: 0.25rem;
-    background: var(--ds-color-surface);
-    border: 1px solid var(--ds-color-border);
+    background: var(--ff-color-surface);
+    border: 1px solid var(--ff-color-border);
     border-radius: 12px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
     max-height: 260px;
@@ -272,7 +272,7 @@
 }
 
 .suggestionItem:hover {
-    background: var(--ds-color-primary-subtle);
+    background: var(--ff-color-primary-subtle);
 }
 
 .brandList {
@@ -293,7 +293,7 @@
     flex-direction: column;
     flex: 1 1 auto;
     min-height: calc(
-        3 * var(--slot-height) + 2 * var(--ds-space-2) + 4px +
+        3 * var(--slot-height) + 2 * var(--ff-space-2) + 4px +
             var(--show-more-height)
     );
 }
@@ -302,18 +302,18 @@
     flex: 1;
     display: grid;
     place-items: center;
-    padding: var(--ds-space-4);
+    padding: var(--ff-space-4);
     text-align: center;
-    color: var(--ds-color-text-muted);
-    border: 1.5px dashed var(--ds-color-border);
-    border-radius: var(--ds-radius-md);
+    color: var(--ff-color-text-muted);
+    border: 1.5px dashed var(--ff-color-border);
+    border-radius: var(--ff-radius-md);
 }
 
 .timeList {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--ds-space-2);
+    gap: var(--ff-space-2);
     /* Rows keep their natural height instead of stretching to fill. */
     align-content: start;
     flex: 1 1 auto;
@@ -333,15 +333,15 @@
     padding: 0 0.5rem;
     /* It's a <button>; buttons don't inherit these by default. */
     font-family: inherit;
-    color: var(--ds-color-text);
+    color: var(--ff-color-text);
     font-weight: 600;
     font-size: 0.9rem;
     text-align: center;
     white-space: nowrap;
     border: 1.5px solid
-        color-mix(in srgb, var(--ds-color-text) 25%, var(--ds-color-border));
-    border-radius: var(--ds-radius-md);
-    background: var(--ds-color-surface);
+        color-mix(in srgb, var(--ff-color-text) 25%, var(--ff-color-border));
+    border-radius: var(--ff-radius-md);
+    background: var(--ff-color-surface);
     cursor: pointer;
     transition:
         background 0.15s ease,
@@ -350,34 +350,34 @@
 }
 
 .timeSlot:hover {
-    border-color: var(--ds-color-primary);
-    background: var(--ds-color-primary-subtle);
+    border-color: var(--ff-color-primary);
+    background: var(--ff-color-primary-subtle);
 }
 
 .timeSlot.selected {
-    border-color: var(--ds-color-primary);
-    color: var(--ds-color-selected-text);
-    background: var(--ds-color-selected-fill);
+    border-color: var(--ff-color-primary);
+    color: var(--ff-color-selected-text);
+    background: var(--ff-color-selected-fill);
     /* Doubles the border so the pick is obvious at a glance. */
-    box-shadow: 0 0 0 1px var(--ds-color-primary);
+    box-shadow: 0 0 0 1px var(--ff-color-primary);
 }
 
 .timeSlot:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px var(--ds-color-focus-ring);
+    box-shadow: 0 0 0 3px var(--ff-color-focus-ring);
 }
 
 /* Placeholder slot while a day loads: same box, softly pulsing. */
 .timeSlotSkeleton {
     cursor: default;
-    border-color: var(--ds-color-border);
-    background: var(--ds-color-track);
+    border-color: var(--ff-color-border);
+    background: var(--ff-color-track);
     animation: slotPulse 1.2s ease-in-out infinite;
 }
 
 .timeSlotSkeleton:hover {
-    border-color: var(--ds-color-border);
-    background: var(--ds-color-track);
+    border-color: var(--ff-color-border);
+    background: var(--ff-color-track);
 }
 
 @keyframes slotPulse {
@@ -397,8 +397,8 @@
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    gap: var(--ds-space-3);
-    margin: var(--ds-space-2) 0;
+    gap: var(--ff-space-3);
+    margin: var(--ff-space-2) 0;
 }
 
 .dayNavLabel {
@@ -415,7 +415,7 @@
 
 .dayNavDate {
     font-size: 0.85rem;
-    color: var(--ds-color-text-muted);
+    color: var(--ff-color-text-muted);
 }
 
 /* Same outline as .timeSlot so the controls read as one set. */
@@ -426,10 +426,10 @@
     height: 40px;
     padding: 0;
     border: 1.5px solid
-        color-mix(in srgb, var(--ds-color-text) 25%, var(--ds-color-border));
+        color-mix(in srgb, var(--ff-color-text) 25%, var(--ff-color-border));
     border-radius: 50%;
-    background: var(--ds-color-surface);
-    color: var(--ds-color-primary);
+    background: var(--ff-color-surface);
+    color: var(--ff-color-primary);
     cursor: pointer;
     transition:
         background 0.15s ease,
@@ -437,13 +437,13 @@
 }
 
 .dayNavButton:hover:not(:disabled) {
-    border-color: var(--ds-color-primary);
-    background: var(--ds-color-primary-subtle);
+    border-color: var(--ff-color-primary);
+    background: var(--ff-color-primary-subtle);
 }
 
 .dayNavButton:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px var(--ds-color-focus-ring);
+    box-shadow: 0 0 0 3px var(--ff-color-focus-ring);
 }
 
 .dayNavButton:disabled {
@@ -461,11 +461,11 @@
 .showMore {
     align-self: center;
     height: var(--show-more-height, 2.25rem);
-    padding: 0 var(--ds-space-3);
+    padding: 0 var(--ff-space-3);
     border: none;
-    border-radius: var(--ds-radius-sm);
+    border-radius: var(--ff-radius-sm);
     background: transparent;
-    color: var(--ds-color-primary);
+    color: var(--ff-color-primary);
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
@@ -473,14 +473,14 @@
 }
 
 .showMore:hover {
-    background: var(--ds-color-primary-subtle);
+    background: var(--ff-color-primary-subtle);
 }
 
 .listItem {
     padding: 0.75rem 0.5rem;
     font-weight: 600;
     font-size: 1rem;
-    border-bottom: 1px solid var(--ds-color-border);
+    border-bottom: 1px solid var(--ff-color-border);
     cursor: pointer;
     transition:
         background 0.15s ease,
@@ -489,12 +489,12 @@
 }
 
 .listItem:hover {
-    background: var(--ds-color-primary-subtle);
+    background: var(--ff-color-primary-subtle);
 }
 
 .listItem.selected {
-    color: var(--ds-color-selected-text);
-    background: var(--ds-color-selected-fill);
+    color: var(--ff-color-selected-text);
+    background: var(--ff-color-selected-fill);
 }
 
 .snapModelBoxInstruction {
@@ -503,7 +503,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: var(--ds-color-track);
+    background-color: var(--ff-color-track);
     border-radius: 1rem;
     padding: 1rem;
     height: 50%;

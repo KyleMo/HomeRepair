@@ -1,4 +1,4 @@
-import { type User } from "@homerepair/data";
+import { type User } from "@firstfix/data";
 import { redirect } from "next/navigation";
 
 export default async function ConsoleHome() {

@@ -1,4 +1,4 @@
-import { ceilToQuarterHour, dayjs } from "@homerepair/utility";
+import { ceilToQuarterHour, dayjs } from "@firstfix/utility";
 
 /*
  * Server-side only (imported by API routes). Shared by the availability and

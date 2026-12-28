@@ -7,7 +7,7 @@ import {
     type BrandSettings,
     type CompanyIdentity,
 } from "@/types/setting";
-import { normalizeHex, debounce } from "@homerepair/utility";
+import { normalizeHex, debounce } from "@firstfix/utility";
 import {
     alpha,
     Box,

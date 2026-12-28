@@ -2,7 +2,7 @@ import PortalBase from "@/components/layout/PortalBase";
 import PortalClient from "@/components/layout/PortalClient";
 import PortalUnavailable from "@/components/layout/PortalUnavailable";
 import { portalBrandsWhere, portalCompanySelect } from "@/models/Settings";
-import { DEFAULT_COMPANY_BRANDING, prisma } from "@homerepair/data";
+import { DEFAULT_COMPANY_BRANDING, prisma } from "@firstfix/data";
 
 export default async function PortalPage({
     searchParams,

@@ -1,8 +1,8 @@
 // Types-only entry: this module is imported by client components, and the root
-// "@homerepair/data" export pulls in server-only plus the Prisma runtime.
+// "@firstfix/data" export pulls in server-only plus the Prisma runtime.
 import type { getBookings } from "@/lib/db/bookings";
-import type { BookingStatus, Prisma } from "@homerepair/data/types";
-import type { BookingDay } from "@homerepair/utility/client";
+import type { BookingStatus, Prisma } from "@firstfix/data/types";
+import type { BookingDay } from "@firstfix/utility/client";
 import z from "zod";
 
 export const BOOKING_STATUSES = [

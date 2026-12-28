@@ -1,5 +1,5 @@
 {
-    "name": "@homerepair/data",
+    "name": "@firstfix/data",
     "version": "0.0.1",
     "private": true,
     "type": "module",
@@ -16,7 +16,7 @@
         "db:seed": "tsx seed.ts"
     },
     "dependencies": {
-        "@homerepair/utility": "workspace:*",
+        "@firstfix/utility": "workspace:*",
         "@prisma/adapter-pg": "^7.8.0",
         "@prisma/client": "^7.8.0",
         "bcryptjs": "^3.0.3",

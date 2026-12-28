@@ -11,7 +11,7 @@ import {
     Button,
     LinearProgress,
 } from "@mui/material";
-import { timezoneAbbreviation } from "@homerepair/utility/client";
+import { timezoneAbbreviation } from "@firstfix/utility/client";
 import { PropsWithChildren } from "react";
 
 type PageLayoutProps = {

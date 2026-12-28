@@ -2,8 +2,8 @@ import {
     type CompanyBranding,
     type Font,
     type Weekday,
-} from "@homerepair/data/types";
-import { normalizeHex } from "@homerepair/utility";
+} from "@firstfix/data/types";
+import { normalizeHex } from "@firstfix/utility";
 import z from "zod";
 
 /**

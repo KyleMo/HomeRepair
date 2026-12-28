@@ -5,7 +5,7 @@ import {
     type AttemptStepEvent,
     type SessionRecordPayload,
 } from "@/models/Session";
-import { prisma } from "@homerepair/data";
+import { prisma } from "@firstfix/data";
 import { NextRequest, NextResponse } from "next/server";
 
 export const POST = async (request: NextRequest) => {
@@ -102,7 +102,7 @@ export const POST = async (request: NextRequest) => {
  * company that doesn't exist.
  *
  * Read off the error rather than via `instanceof
- * Prisma.PrismaClientKnownRequestError`, because @homerepair/data re-exports the
+ * Prisma.PrismaClientKnownRequestError`, because @firstfix/data re-exports the
  * Prisma namespace as types only — the runtime class isn't available to compare
  * against.
  */

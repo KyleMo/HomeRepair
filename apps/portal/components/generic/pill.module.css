@@ -1,13 +1,13 @@
 /* Compact rounded label / chip. Neutral by default, with brand/accent/outline
-   variants and an optional dismiss button. Built on the --hr design tokens. */
+   variants and an optional dismiss button. Built on the --ff design tokens. */
 .pill {
     display: inline-flex;
     align-items: center;
-    gap: var(--ds-space-1);
+    gap: var(--ff-space-1);
     width: fit-content;
     border-radius: 999px;
     border: 1px solid transparent;
-    font-family: var(--ds-font-sans);
+    font-family: var(--ff-font-sans);
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
@@ -29,35 +29,35 @@
 
 /* Variants */
 .neutral {
-    background: var(--ds-color-track);
-    color: var(--ds-color-text);
-    border-color: var(--ds-color-border);
+    background: var(--ff-color-track);
+    color: var(--ff-color-text);
+    border-color: var(--ff-color-border);
 }
 
 .neutral:hover {
     background: color-mix(
         in srgb,
-        var(--ds-color-text) 8%,
-        var(--ds-color-track)
+        var(--ff-color-text) 8%,
+        var(--ff-color-track)
     );
 }
 
 .outline {
     background: transparent;
-    color: var(--ds-color-primary);
-    border: 1px solid var(--ds-color-primary);
+    color: var(--ff-color-primary);
+    border: 1px solid var(--ff-color-primary);
 }
 
 .outline:hover {
-    background: color-mix(in srgb, var(--ds-color-primary) 10%, transparent);
-    border-color: var(--ds-color-primary);
+    background: color-mix(in srgb, var(--ff-color-primary) 10%, transparent);
+    border-color: var(--ff-color-primary);
 }
 
 .pill[aria-pressed="true"] {
-    background: var(--ds-color-selected-fill);
-    color: var(--ds-color-selected-text);
-    border-color: var(--ds-color-primary);
-    box-shadow: 0 0 0 1px var(--ds-color-primary);
+    background: var(--ff-color-selected-fill);
+    color: var(--ff-color-selected-text);
+    border-color: var(--ff-color-primary);
+    box-shadow: 0 0 0 1px var(--ff-color-primary);
 }
 
 /* Dismiss button */
@@ -88,5 +88,5 @@
 .remove:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px
-        color-mix(in srgb, var(--ds-color-primary) 45%, transparent);
+        color-mix(in srgb, var(--ff-color-primary) 45%, transparent);
 }

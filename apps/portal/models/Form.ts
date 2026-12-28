@@ -1,5 +1,5 @@
 import { Result } from "./Result";
-import { IsoString } from "@homerepair/utility/types";
+import { IsoString } from "@firstfix/utility/types";
 import z from "zod";
 
 export type StepId = string;

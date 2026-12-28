@@ -23,10 +23,10 @@ importers:
       '@emotion/styled':
         specifier: ^11.14.1
         version: 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.7))(@types/react@19.2.17)(react@19.2.7)
-      '@homerepair/data':
+      '@firstfix/data':
         specifier: workspace:*
         version: link:../../packages/data
-      '@homerepair/utility':
+      '@firstfix/utility':
         specifier: workspace:*
         version: link:../../packages/utility
       '@mui/icons-material':
@@ -81,15 +81,15 @@ importers:
 
   apps/portal:
     dependencies:
+      '@firstfix/data':
+        specifier: workspace:*
+        version: link:../../packages/data
+      '@firstfix/utility':
+        specifier: workspace:*
+        version: link:../../packages/utility
       '@googlemaps/js-api-loader':
         specifier: ^2.1.1
         version: 2.1.1
-      '@homerepair/data':
-        specifier: workspace:*
-        version: link:../../packages/data
-      '@homerepair/utility':
-        specifier: workspace:*
-        version: link:../../packages/utility
       next:
         specifier: ^15.3.0
         version: 15.5.20(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -167,7 +167,7 @@ importers:
 
   packages/data:
     dependencies:
-      '@homerepair/utility':
+      '@firstfix/utility':
         specifier: workspace:*
         version: link:../utility
       '@prisma/adapter-pg':
@@ -201,7 +201,7 @@ importers:
 
   packages/utility:
     dependencies:
-      '@homerepair/data':
+      '@firstfix/data':
         specifier: workspace:*
         version: link:../data
       dayjs:

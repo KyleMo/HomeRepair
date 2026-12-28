@@ -9,13 +9,13 @@ import {
     type DaySettings,
     type HoursSettings,
 } from "@/types/setting";
-import type { Weekday } from "@homerepair/data/types";
+import type { Weekday } from "@firstfix/data/types";
 import {
     DayOfWeek,
     buildTimeSlots,
     daysOfWeek,
     formatClockTime,
-} from "@homerepair/utility";
+} from "@firstfix/utility";
 import {
     Grid,
     MenuItem,

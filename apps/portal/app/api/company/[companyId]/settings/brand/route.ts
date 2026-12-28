@@ -1,6 +1,6 @@
 import { PortalBrandConfig } from "@/models/Settings";
-import { prisma } from "@homerepair/data";
-import { DEFAULT_COMPANY_BRANDING } from "@homerepair/data/types";
+import { prisma } from "@firstfix/data";
+import { DEFAULT_COMPANY_BRANDING } from "@firstfix/data/types";
 import { NextRequest, NextResponse } from "next/server";
 
 /** Branding changes rarely, so every embed load shouldn't cost a query. */

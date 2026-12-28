@@ -23,7 +23,7 @@ import CalendarTodayRoundedIcon from "@mui/icons-material/CalendarTodayRounded";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Company } from "@homerepair/data";
+import { Company } from "@firstfix/data";
 import { OrganizationWithCompanies } from "@/types/organization";
 import { useValidatedSession } from "@/hooks";
 import { useEffect, useState } from "react";

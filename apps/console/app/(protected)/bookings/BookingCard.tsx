@@ -15,12 +15,12 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {
     formatJobTimeInterval,
     formatPhoneNumber,
-} from "@homerepair/utility/client";
+} from "@firstfix/utility/client";
 import type {
     BookingStatus,
     CompanyBooking,
     RepairPhotoKind,
-} from "@homerepair/data/types";
+} from "@firstfix/data/types";
 import { CompanyBookingSummary } from "@/types/booking";
 import dayts from "@/lib/dayjs";
 import RepairPhotosLink from "./RepairPhotosLink";

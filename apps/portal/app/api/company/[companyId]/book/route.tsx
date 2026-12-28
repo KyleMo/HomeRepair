@@ -13,8 +13,8 @@ import {
     isValidUsPhone,
 } from "@/models/Form";
 import { MAX_ID_LENGTH } from "@/models/Session";
-import { prisma } from "@homerepair/data";
-import { buildAvailabilityForDay, dayjs } from "@homerepair/utility";
+import { prisma } from "@firstfix/data";
+import { buildAvailabilityForDay, dayjs } from "@firstfix/utility";
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
 

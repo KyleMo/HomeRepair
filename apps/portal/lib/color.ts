@@ -1,6 +1,6 @@
 import { ColorField, PortalBrandConfig } from "@/models/Settings";
-import { DEFAULT_COMPANY_BRANDING } from "@homerepair/data";
-import { validateHexColor } from "@homerepair/utility";
+import { DEFAULT_COMPANY_BRANDING } from "@firstfix/data";
+import { validateHexColor } from "@firstfix/utility";
 import { CSSProperties } from "react";
 
 // falls back to the default for any colour that fails validation
@@ -23,13 +23,13 @@ export function brandThemeVars(b: PortalBrandConfig): CSSProperties {
         : DEFAULT_COMPANY_BRANDING.corner_radius;
 
     return {
-        "--ds-color-primary": color(b, "primary_color"),
-        "--ds-color-secondary": color(b, "secondary_color"),
-        "--ds-color-selected-fill": color(b, "selected_fill"),
-        "--ds-color-selected-text": color(b, "selected_text"),
-        "--ds-color-text": color(b, "body_text"),
-        "--ds-color-button-text": color(b, "button_text"),
-        "--ds-color-page-bg": color(b, "page_background"),
-        "--ds-radius-md": `${radius}px`,
+        "--ff-color-primary": color(b, "primary_color"),
+        "--ff-color-secondary": color(b, "secondary_color"),
+        "--ff-color-selected-fill": color(b, "selected_fill"),
+        "--ff-color-selected-text": color(b, "selected_text"),
+        "--ff-color-text": color(b, "body_text"),
+        "--ff-color-button-text": color(b, "button_text"),
+        "--ff-color-page-bg": color(b, "page_background"),
+        "--ff-radius-md": `${radius}px`,
     } as CSSProperties;
 }

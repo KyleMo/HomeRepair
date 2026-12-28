@@ -17,8 +17,8 @@ import ConfirmBooking from "@/components/steps/ConfirmBooking";
 import AddressInput from "@/components/steps/AddressInput";
 import { submitBooking } from "@/lib/submitBooking";
 
-export const FIRST_FORM_STEP_ID: StepId = "hr_appliance";
-export const SUCCESS_STEP_ID: StepId = "hr_success_step";
+export const FIRST_FORM_STEP_ID: StepId = "ff_appliance";
+export const SUCCESS_STEP_ID: StepId = "ff_success_step";
 
 export const globalInitSteps: FormStep[] = [
     {
@@ -41,7 +41,7 @@ export const globalInitSteps: FormStep[] = [
 ];
 const perRepairSteps: FormStep[] = [
     {
-        id: "hr_brand",
+        id: "ff_brand",
         label: "Brand Selection",
         Component: BrandSelection,
         validate: (form: FormState) => {
@@ -63,7 +63,7 @@ const perRepairSteps: FormStep[] = [
         canSkip: false,
     },
     {
-        id: "hr_issue_select",
+        id: "ff_issue_select",
         label: "Issue Selection",
         Component: IssueSelection,
         validate: () => {
@@ -73,7 +73,7 @@ const perRepairSteps: FormStep[] = [
         canSkip: false,
     },
     {
-        id: "hr_snap_model_tag",
+        id: "ff_snap_model_tag",
         label: "Model Tag Input",
         Component: SnapModelTag,
         validate: () => {
@@ -86,7 +86,7 @@ const perRepairSteps: FormStep[] = [
 const globalFinalSteps: FormStep[] = [
     // Remove these steps as they currently aren't needed
     // {
-    //     id: "hr_mobile_phone",
+    //     id: "ff_mobile_phone",
     //     validate: () => {
     //         return { success: true, value: "ok" };
     //     },
@@ -95,7 +95,7 @@ const globalFinalSteps: FormStep[] = [
     //     canSkip: true,
     // },
     // {
-    //     id: "hr_mobile_phone_confirmation",
+    //     id: "ff_mobile_phone_confirmation",
     //     validate() {
     //         return { success: true, value: "ok" };
     //     },
@@ -104,7 +104,7 @@ const globalFinalSteps: FormStep[] = [
     //     canSkip: false,
     // },
     {
-        id: "hr_address_input",
+        id: "ff_address_input",
         label: "Address Input",
         validate: (state) => {
             const { street, city, state: region, zipcode } =
@@ -132,7 +132,7 @@ const globalFinalSteps: FormStep[] = [
         },
     },
     // {
-    //     id: "hr_address_confirmation",
+    //     id: "ff_address_confirmation",
     //     Component: AddressConfirmation,
     //     validate: () => {
     //         return { success: true, value: "ok" };
@@ -144,7 +144,7 @@ const globalFinalSteps: FormStep[] = [
     //     },
     // },
     {
-        id: "hr_arrival_window",
+        id: "ff_arrival_window",
         label: "Arrival Selection",
         Component: DateSelect,
         validate: (state) => {
@@ -156,7 +156,7 @@ const globalFinalSteps: FormStep[] = [
         canSkip: false,
     },
     {
-        id: "hr_confirm_booking",
+        id: "ff_confirm_booking",
         label: "Confirm Booking",
         Component: ConfirmBooking,
         validate: (state) => {

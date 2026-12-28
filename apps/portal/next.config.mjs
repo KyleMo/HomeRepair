@@ -6,7 +6,7 @@ const nextConfig = {
     //   NEXT_DIST_DIR=.next-build pnpm build
     distDir: process.env.NEXT_DIST_DIR || ".next",
 
-    transpilePackages: ["@homerepair/data", "@homerepair/utility"],
+    transpilePackages: ["@firstfix/data", "@firstfix/utility"],
 
     // The portal is embedded in an <iframe> on customers' websites, so it
     // must NOT send X-Frame-Options: DENY/SAMEORIGIN. Control embedding

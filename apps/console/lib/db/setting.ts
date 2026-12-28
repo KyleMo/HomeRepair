@@ -7,8 +7,8 @@ import {
     SettingsPatch,
     WEEKDAYS,
 } from "@/types/setting";
-import { DEFAULT_COMPANY_BRANDING, prisma } from "@homerepair/data";
-import { Result } from "@homerepair/utility/types";
+import { DEFAULT_COMPANY_BRANDING, prisma } from "@firstfix/data";
+import { Result } from "@firstfix/utility/types";
 
 export const getCompanySettings = async (
     companyId: CompanyId,

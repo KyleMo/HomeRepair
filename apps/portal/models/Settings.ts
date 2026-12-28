@@ -1,4 +1,4 @@
-import { CompanyBranding, Prisma } from "@homerepair/data/types";
+import { CompanyBranding, Prisma } from "@firstfix/data/types";
 
 export type PortalBrandConfig = CompanyBranding & {
     company_name: string;
