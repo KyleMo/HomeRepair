@@ -14,7 +14,14 @@ import {
 } from "@/models/Form";
 import { MAX_ID_LENGTH } from "@/models/Session";
 import { prisma } from "@firstfix/data";
-import { buildAvailabilityForDay, dayjs } from "@firstfix/utility";
+import {
+    SLOT_FREEING_STATUSES,
+    buildAvailabilityForDay,
+    dayjs,
+    isValidState,
+    isValidZipcode,
+    toE164,
+} from "@firstfix/utility";
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
 
@@ -54,17 +61,12 @@ const validateForm = (form: FormState): string | null => {
     if (email.trim() !== "" && !isValidEmail(email)) return "Email is invalid";
     if (address.street.trim() === "" || address.city.trim() === "")
         return "Address is incomplete";
-    // ISO 3166-2 subdivision, e.g. "CA" — the column is VARCHAR(3).
-    if (!/^[A-Za-z]{2,3}$/.test(address.state.trim()))
+    if (!isValidState(address.state))
         return "Address state is invalid";
-    if (!/^\d{5}(-\d{4})?$/.test(address.zipcode.trim()))
+    if (!isValidZipcode(address.zipcode))
         return "Address zipcode is invalid";
     return null;
 };
-
-/** "(310) 555-0142" / "13105550142" -> "+13105550142", as the seed stores it. */
-const toE164 = (phone: string) =>
-    `+1${phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "")}`;
 
 /** "Jane van Dyke" -> { first: "Jane", last: "van Dyke" }. last may be "". */
 const splitName = (fullName: string) => {
@@ -246,7 +248,7 @@ export const POST = async (
             const sameDayBookings = await tx.companyBooking.findMany({
                 where: {
                     company_id: companyId,
-                    status: { not: "Cancelled" },
+                    status: { notIn: SLOT_FREEING_STATUSES },
                     start_time: { lt: dayEnd.toDate() },
                     end_time: { gt: dayStart.toDate() },
                 },

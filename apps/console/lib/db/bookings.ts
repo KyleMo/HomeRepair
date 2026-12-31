@@ -1,18 +1,19 @@
-import { bookingQuerySchema } from "@/types/booking";
+import { MAX_BOOKINGS, bookingQuerySchema } from "@/types/booking";
 import { CompanyId } from "@/types/organization";
 import { Prisma, prisma } from "@firstfix/data";
 import z from "zod";
-import dayts from "../dayjs";
+import { addCalendarDays, zonedInstant } from "../dayjs";
 import { resolvePhotoUrl } from "../photos";
-
-const MAX_BOOKINGS = 200;
 
 export type GetCompanyBookingsArgs = z.infer<typeof bookingQuerySchema> & {
     companyIds?: CompanyId[];
+    /** Zone the `from`/`to` calendar dates are read in. */
+    timezone: string;
 };
 
 export const getBookings = async ({
     companyIds,
+    timezone,
     from,
     to,
     status,
@@ -28,8 +29,11 @@ export const getBookings = async ({
     // `from`, so a range only ever applied its end date.
     if (from || to)
         where.start_time = {
-            ...(from && { gte: dayts(from).startOf("day").toISOString() }),
-            ...(to && { lte: dayts(to).endOf("day").toISOString() }),
+            ...(from && { gte: zonedInstant(from, "00:00", timezone) }),
+            // Up to the next midnight, so all of `to` is included.
+            ...(to && {
+                lt: zonedInstant(addCalendarDays(to, 1), "00:00", timezone),
+            }),
         };
     if (status && Array.isArray(status) && status.length > 0)
         where.status = { in: status };
@@ -42,7 +46,12 @@ export const getBookings = async ({
         take: Math.min(limit, MAX_BOOKINGS),
         include: {
             customer: {
-                select: { first_name: true, last_name: true, phone: true },
+                select: {
+                    first_name: true,
+                    last_name: true,
+                    phone: true,
+                    email: true,
+                },
             },
             // A visit can cover several appliances, each with its own brand
             // and symptoms.
@@ -50,6 +59,9 @@ export const getBookings = async ({
                 orderBy: { created_at: "asc" },
                 select: {
                     id: true,
+                    company_service_id: true,
+                    appliance_brand_id: true,
+                    duration_minutes: true,
                     company_service: {
                         select: { appliance_type: { select: { name: true } } },
                     },
@@ -59,7 +71,10 @@ export const getBookings = async ({
                         select: { id: true, kind: true, storage_key: true },
                     },
                     symptoms: {
-                        select: { symptom: { select: { name: true } } },
+                        select: {
+                            symptom_id: true,
+                            symptom: { select: { name: true } },
+                        },
                     },
                 },
             },

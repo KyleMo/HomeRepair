@@ -8,11 +8,11 @@ import {
     Typography,
     Select,
     MenuItem,
-    Button,
     LinearProgress,
 } from "@mui/material";
 import { timezoneAbbreviation } from "@firstfix/utility/client";
 import { PropsWithChildren } from "react";
+import NewBookingButton from "@/app/(protected)/bookings/NewBookingButton";
 
 type PageLayoutProps = {
     title: string;
@@ -142,13 +142,7 @@ const PageLayout = ({
                                 );
                             })}
                     </Select>
-                    {actionsSlot ? (
-                        actionsSlot
-                    ) : (
-                        <Button variant="contained" sx={{ flexShrink: 0 }}>
-                            New Booking
-                        </Button>
-                    )}
+                    {actionsSlot ? actionsSlot : <NewBookingButton />}
                 </Stack>
             </Stack>
 

@@ -1,4 +1,4 @@
-import { Camera, ChevronDown } from "lucide-react";
+import { Camera, ChevronDown, Pencil } from "lucide-react";
 import { Manrope } from "next/font/google";
 
 import { cn } from "@/lib/utils";
@@ -150,13 +150,24 @@ function BookingCard({
   return (
     <li
       className={cn(
-        "overflow-hidden rounded-[14px] border border-[#E5EAE8] bg-white",
+        "relative overflow-hidden rounded-[14px] border border-[#E5EAE8] bg-white",
         className,
       )}
     >
+      {/* The console's edit button and, below, its select box. Drawings only:
+          nothing here can be edited, so they aren't controls or announced. */}
+      <Pencil
+        aria-hidden="true"
+        className="absolute right-4 bottom-4 size-4 text-[#6B7A75]"
+      />
+
       <div className="flex flex-col @[24rem]:flex-row @[24rem]:items-stretch">
         {/* Arrival window block */}
-        <div className="flex shrink-0 flex-col items-center justify-center gap-0.5 bg-[#E1F5EE] p-2 text-[#085041] @[24rem]:w-[150px]">
+        <div className="relative flex shrink-0 flex-col items-center justify-center gap-0.5 bg-[#E1F5EE] p-2 text-[#085041] @[24rem]:w-[154px] @[24rem]:pl-9">
+          <span
+            aria-hidden="true"
+            className="absolute top-1/2 left-2.5 size-[15px] -translate-y-1/2 rounded-[2px] border-2 border-[#6B7A75]"
+          />
           <span
             className={cn(
               "mb-1 inline-flex h-6 items-center rounded-full px-2 text-[13px] font-semibold",

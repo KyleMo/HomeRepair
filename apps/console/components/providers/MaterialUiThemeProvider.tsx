@@ -17,9 +17,16 @@ declare module "@mui/material/styles" {
     }
     interface Palette {
         chartMuted: string;
+        /** Chip pairs with no palette colour to reuse: `light` fill, `dark` text. */
+        chipNeutral: { light: string; dark: string };
+        chipInfo: { light: string; dark: string };
+        chipError: { light: string; dark: string };
     }
     interface PaletteOptions {
         chartMuted?: string;
+        chipNeutral?: { light: string; dark: string };
+        chipInfo?: { light: string; dark: string };
+        chipError?: { light: string; dark: string };
     }
 }
 declare module "@mui/material/Typography" {
@@ -76,6 +83,9 @@ const theme = createTheme({
         },
         divider: "#E5EAE8",
         chartMuted: "#BFE2D6",
+        chipNeutral: { light: "#EDF1EF", dark: "#3C4844" },
+        chipInfo: { light: "#E4EDF8", dark: "#2A4F80" },
+        chipError: { light: "#FBE7E4", dark: "#9B2C22" },
     },
 
     shape: {
@@ -180,7 +190,24 @@ const theme = createTheme({
                 },
                 {
                     props: { color: "default" },
-                    style: { backgroundColor: "#EDF1EF", color: "#3C4844" },
+                    style: ({ theme }) => ({
+                        backgroundColor: theme.palette.chipNeutral.light,
+                        color: theme.palette.chipNeutral.dark,
+                    }),
+                },
+                {
+                    props: { color: "info" },
+                    style: ({ theme }) => ({
+                        backgroundColor: theme.palette.chipInfo.light,
+                        color: theme.palette.chipInfo.dark,
+                    }),
+                },
+                {
+                    props: { color: "error" },
+                    style: ({ theme }) => ({
+                        backgroundColor: theme.palette.chipError.light,
+                        color: theme.palette.chipError.dark,
+                    }),
                 },
             ],
         },
