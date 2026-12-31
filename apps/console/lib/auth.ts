@@ -18,7 +18,7 @@ export const authOptions: AuthOptions = {
             });
 
             if (user) {
-                token.userId = user.id;
+                token.user_id = user.id;
                 token.email = user.email;
                 token.first_name = user.first_name;
                 token.last_name = user.last_name;

@@ -76,7 +76,9 @@ export const getUsersAccessibleScope = async (
     orgId: OrganizationId,
 ): Promise<Result<AccessibleScope>> => {
     try {
-        const user = await prisma.user.findFirst({
+        // findUnique, not findFirst: given an undefined id, findFirst drops the
+        // filter and returns some other user, along with their access.
+        const user = await prisma.user.findUnique({
             where: {
                 id: userId,
                 deactivated_at: null,

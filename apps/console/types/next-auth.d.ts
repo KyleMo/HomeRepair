@@ -17,6 +17,8 @@ declare module "next-auth/jwt" {
     interface JWT {
         name: string;
         email: string;
+        /** Becomes session.user.user_id, which access checks look users up by. */
+        user_id?: string;
         orgId?: string;
     }
 }
