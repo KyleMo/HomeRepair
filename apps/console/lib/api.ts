@@ -5,16 +5,20 @@ import { getUsersAccessibleScope, userCanAccessCompany } from "@/lib/db/get";
 import { CompanyId, OrganizationId } from "@/types/organization";
 import z from "zod";
 
-type CompanyEndpointFunc = (
+type CompanyParams = { companyId: CompanyId };
+
+type CompanyEndpointFunc<P extends CompanyParams> = (
     req: NextRequest,
     ctx: {
         session: Session;
         companyId: CompanyId;
+        /** Every path segment, for routes nested below the company. */
+        params: P;
     },
 ) => Promise<Response>;
 
-type CompanyRouteContext = {
-    params: Promise<{ companyId: CompanyId }>;
+type CompanyRouteContext<P extends CompanyParams> = {
+    params: Promise<P>;
 };
 
 /**
@@ -23,10 +27,12 @@ type CompanyRouteContext = {
  * there's no companyIds query string to validate: a user either has a
  * membership covering that company (directly or org-wide) or the route 404s.
  */
-export function withCompanyAccess(handler: CompanyEndpointFunc) {
+export function withCompanyAccess<P extends CompanyParams = CompanyParams>(
+    handler: CompanyEndpointFunc<P>,
+) {
     return async function companyRoute(
         req: NextRequest,
-        { params }: CompanyRouteContext,
+        { params }: CompanyRouteContext<P>,
     ) {
         const session = await requireSession();
 
@@ -36,14 +42,15 @@ export function withCompanyAccess(handler: CompanyEndpointFunc) {
                 { status: 401 },
             );
 
-        const { companyId } = await params;
+        const resolvedParams = await params;
+        const { companyId } = resolvedParams;
 
         // 404 rather than 403: a company the user can't reach shouldn't be
         // distinguishable from one that doesn't exist.
         if (!(await userCanAccessCompany(session.user.email, companyId)))
             return NextResponse.json({ error: "Not found" }, { status: 404 });
 
-        return handler(req, { session, companyId });
+        return handler(req, { session, companyId, params: resolvedParams });
     };
 }
 

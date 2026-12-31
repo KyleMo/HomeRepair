@@ -33,18 +33,8 @@ export type FormAction =
     | { type: "back_step" };
 
 // Plain functions with no component imports, so the booking API can reuse them.
-
-/** 10 digits, or 11 with a leading US country code 1. Formatting ignored. */
-export const isValidUsPhone = (phone: string) => {
-    const digits = phone.replace(/\D/g, "");
-    return (
-        digits.length === 10 || (digits.length === 11 && digits.startsWith("1"))
-    );
-};
-
-/** Deliberately loose — something@something.tld. The server re-validates. */
-export const isValidEmail = (email: string) =>
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+// They live in the shared package because the console validates the same fields.
+export { isValidEmail, isValidUsPhone } from "@firstfix/utility";
 
 /*
  * Form state shapes are defined as zod schemas, and the TypeScript types are

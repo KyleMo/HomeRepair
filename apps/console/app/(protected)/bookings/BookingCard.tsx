@@ -6,44 +6,32 @@ import {
     Box,
     ButtonBase,
     Card,
-    Chip,
+    Checkbox,
     Collapse,
+    IconButton,
     Link,
+    Tooltip,
     Typography,
 } from "@mui/material";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {
     formatJobTimeInterval,
     formatPhoneNumber,
 } from "@firstfix/utility/client";
-import type {
-    BookingStatus,
-    CompanyBooking,
-    RepairPhotoKind,
-} from "@firstfix/data/types";
+import type { RepairPhotoKind } from "@firstfix/data/types";
 import { CompanyBookingSummary } from "@/types/booking";
 import dayts from "@/lib/dayjs";
 import RepairPhotosLink from "./RepairPhotosLink";
+import StatusChip from "./StatusChip";
 
 type BookingCardProps = {
-    // TODO: replace with the real booking type once the API is wired up.
     booking: CompanyBookingSummary;
     /** The zone the day list was grouped against — see formatInstantRange. */
     timezone?: string;
-};
-
-const STATUS_CHIP: Record<
-    BookingStatus,
-    {
-        label: string;
-        color: "success" | "warning" | "default";
-        variant: "filled" | "outlined";
-    }
-> = {
-    Scheduled: { label: "Scheduled", color: "default", variant: "filled" },
-    InProgress: { label: "In progress", color: "warning", variant: "filled" },
-    Completed: { label: "Done", color: "success", variant: "filled" },
-    Cancelled: { label: "Cancelled", color: "default", variant: "outlined" },
+    selected: boolean;
+    onSelectedChange: (selected: boolean) => void;
+    onEdit: () => void;
 };
 
 const PHOTO_KIND_LABEL: Record<RepairPhotoKind, { one: string; many: string }> =
@@ -70,8 +58,16 @@ const DetailRow = ({
     </>
 );
 
-const BookingCard = ({ booking, timezone }: BookingCardProps) => {
-    const chip = STATUS_CHIP[booking.status];
+const BookingCard = ({
+    booking,
+    timezone,
+    selected,
+    onSelectedChange,
+    onEdit,
+}: BookingCardProps) => {
+    const customerName = `${booking.customer.first_name} ${booking.customer.last_name}`;
+    // The controls stay at full strength: a cancelled booking is still editable.
+    const fade = { opacity: booking.status === "Cancelled" ? 0.6 : 1 };
     // Secondary details (phone, tech, payment, photos) sit behind a chevron
     // so the list stays scannable.
     const [expanded, setExpanded] = useState(false);
@@ -116,146 +112,195 @@ const BookingCard = ({ booking, timezone }: BookingCardProps) => {
     });
 
     return (
-        <Card sx={{ overflow: "hidden" }}>
+        <Card
+            sx={{
+                overflow: "hidden",
+                ...(selected && { borderColor: "primary.main" }),
+            }}
+        >
             <Stack
                 direction="column"
                 sx={{
                     flexDirection: { sm: "row" },
                     alignItems: "stretch",
-                    opacity: booking.status === "Cancelled" ? 0.6 : 1,
                 }}
             >
-                <Stack
+                {/* Wraps the tinted block so the checkbox can centre on it
+                    without fading along with a cancelled booking. */}
+                <Box
                     sx={{
-                        width: { sm: 150 },
+                        position: "relative",
+                        display: "flex",
                         flexShrink: 0,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: 0.25,
-                        padding: 1,
-                        backgroundColor: "primary.light",
-                        color: "primary.dark",
+                        width: { sm: 208 },
                     }}
                 >
-                    <Chip
+                    <Checkbox
                         size="small"
-                        label={chip.label}
-                        color={chip.color}
-                        variant={chip.variant}
+                        checked={selected}
+                        onChange={(e) => onSelectedChange(e.target.checked)}
+                        slotProps={{
+                            input: {
+                                "aria-label": `Select ${customerName}'s booking`,
+                            },
+                        }}
                         sx={{
-                            marginBottom: 0.5,
-                            // The default grey chip vanishes on the mint block.
-                            ...(chip.color === "default" &&
-                                chip.variant === "filled" && {
-                                    backgroundColor: "background.paper",
-                                }),
+                            position: "absolute",
+                            top: "50%",
+                            left: 0,
+                            transform: "translateY(-50%)",
+                            zIndex: 1,
                         }}
                     />
-                    <Typography
+                    <Stack
                         sx={{
-                            fontWeight: 700,
-                            fontSize: 15,
-                            textAlign: "center",
-                            color: "inherit",
+                            flexGrow: 1,
+                            minWidth: 0,
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: 0.25,
+                            padding: 1,
+                            // Room for the checkbox; matched on the right on
+                            // phones, where the block spans the card.
+                            paddingLeft: 5,
+                            paddingRight: { xs: 5, sm: 1 },
+                            backgroundColor: "primary.light",
+                            color: "primary.dark",
+                            ...fade,
                         }}
                     >
-                        {timezone
-                            ? formatJobTimeInterval(
-                                  dayts(booking.start_time),
-                                  dayts(booking.end_time),
-                                  timezone,
-                              )
-                            : "No timezone"}
-                    </Typography>
-                    <Typography
-                        variant="label"
-                        noWrap
-                        sx={{ fontSize: 12, color: "inherit", opacity: 0.75 }}
-                    >
-                        {booking.id.slice(
-                            booking.id.length - 10,
-                            booking.id.length,
-                        )}
-                    </Typography>
-                </Stack>
+                        <Box sx={{ marginBottom: 0.5 }}>
+                            <StatusChip status={booking.status} onMint />
+                        </Box>
+                        <Typography
+                            sx={{
+                                fontWeight: 700,
+                                fontSize: 15,
+                                textAlign: "center",
+                                color: "inherit",
+                            }}
+                        >
+                            {timezone
+                                ? formatJobTimeInterval(
+                                      dayts(booking.start_time),
+                                      dayts(booking.end_time),
+                                      timezone,
+                                  )
+                                : "No timezone"}
+                        </Typography>
+                        <Typography
+                            variant="label"
+                            noWrap
+                            sx={{
+                                fontSize: 12,
+                                color: "inherit",
+                                opacity: 0.75,
+                            }}
+                        >
+                            {booking.id.slice(
+                                booking.id.length - 10,
+                                booking.id.length,
+                            )}
+                        </Typography>
+                    </Stack>
+                </Box>
                 <Stack sx={{ flexGrow: 1, minWidth: 0 }}>
                     {/* The whole summary is the toggle; the chevron just says so. */}
-                    <ButtonBase
-                        component="div"
-                        aria-expanded={expanded}
-                        aria-controls={detailsId}
-                        onClick={() => setExpanded((e) => !e)}
-                        sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "flex-start",
-                            gap: 1,
-                            padding: 2,
-                            textAlign: "left",
-                            "&:hover": { backgroundColor: "action.hover" },
-                        }}
-                    >
-                        <Stack sx={{ flexGrow: 1, minWidth: 0, gap: 0.25 }}>
-                            <Typography
-                                sx={{ fontWeight: 700, fontSize: 17 }}
-                                noWrap
-                            >
-                                {applianceLabel}
-                            </Typography>
-
-                            <Typography
-                                variant="label"
-                                noWrap
-                                sx={{ fontSize: 12.5, fontWeight: 500 }}
-                            >
-                                {symptomLabel}
-                            </Typography>
-
-                            <Stack
-                                direction={{ xs: "column", sm: "row" }}
-                                spacing={{ xs: 0, sm: 1 }}
-                                sx={{ minWidth: 0 }}
-                            >
-                                <Typography
-                                    variant="label"
-                                    noWrap
-                                    sx={{
-                                        fontWeight: 700,
-                                        color: "text.primary",
-                                        flexShrink: 0,
-                                    }}
-                                >
-                                    {`${booking.customer.first_name} ${booking.customer.last_name}`}
-                                </Typography>
-                                <Typography
-                                    variant="label"
-                                    noWrap
-                                    sx={{
-                                        display: { xs: "none", sm: "block" },
-                                        fontWeight: 400,
-                                    }}
-                                >
-                                    ·
-                                </Typography>
-                                <Typography
-                                    variant="label"
-                                    noWrap
-                                    sx={{ fontWeight: 400 }}
-                                >
-                                    {`${booking.line1}, ${booking.city}, ${booking.state}`}
-                                </Typography>
-                            </Stack>
-                        </Stack>
-                        <ExpandMoreIcon
-                            aria-hidden
+                    <Stack direction="row" sx={{ alignItems: "stretch" }}>
+                        <ButtonBase
+                            component="div"
+                            aria-expanded={expanded}
+                            aria-controls={detailsId}
+                            onClick={() => setExpanded((e) => !e)}
                             sx={{
-                                flexShrink: 0,
-                                color: "text.secondary",
-                                transition: "transform 200ms",
-                                transform: expanded ? "rotate(180deg)" : "none",
+                                ...fade,
+                                flexGrow: 1,
+                                minWidth: 0,
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "flex-start",
+                                gap: 1,
+                                padding: 2,
+                                textAlign: "left",
+                                "&:hover": { backgroundColor: "action.hover" },
                             }}
-                        />
-                    </ButtonBase>
+                        >
+                            <Stack sx={{ flexGrow: 1, minWidth: 0, gap: 0.25 }}>
+                                <Typography
+                                    sx={{ fontWeight: 700, fontSize: 17 }}
+                                    noWrap
+                                >
+                                    {applianceLabel}
+                                </Typography>
+
+                                <Typography
+                                    variant="label"
+                                    noWrap
+                                    sx={{ fontSize: 12.5, fontWeight: 500 }}
+                                >
+                                    {symptomLabel}
+                                </Typography>
+
+                                <Stack
+                                    direction={{ xs: "column", sm: "row" }}
+                                    spacing={{ xs: 0, sm: 1 }}
+                                    sx={{ minWidth: 0 }}
+                                >
+                                    <Typography
+                                        variant="label"
+                                        noWrap
+                                        sx={{
+                                            fontWeight: 700,
+                                            color: "text.primary",
+                                            flexShrink: 0,
+                                        }}
+                                    >
+                                        {customerName}
+                                    </Typography>
+                                    <Typography
+                                        variant="label"
+                                        noWrap
+                                        sx={{
+                                            display: {
+                                                xs: "none",
+                                                sm: "block",
+                                            },
+                                            fontWeight: 400,
+                                        }}
+                                    >
+                                        ·
+                                    </Typography>
+                                    <Typography
+                                        variant="label"
+                                        noWrap
+                                        sx={{ fontWeight: 400 }}
+                                    >
+                                        {`${booking.line1}, ${booking.city}, ${booking.state}`}
+                                    </Typography>
+                                </Stack>
+                            </Stack>
+                            <ExpandMoreIcon
+                                aria-hidden
+                                sx={{
+                                    flexShrink: 0,
+                                    color: "text.secondary",
+                                    transition: "transform 200ms",
+                                    transform: expanded
+                                        ? "rotate(180deg)"
+                                        : "none",
+                                }}
+                            />
+                        </ButtonBase>
+                        <Tooltip title="Edit booking">
+                            <IconButton
+                                aria-label={`Edit ${customerName}'s booking`}
+                                onClick={onEdit}
+                                sx={{ alignSelf: "center", marginRight: 1.5 }}
+                            >
+                                <EditOutlinedIcon fontSize="small" />
+                            </IconButton>
+                        </Tooltip>
+                    </Stack>
 
                     <Collapse in={expanded} id={detailsId} unmountOnExit>
                         <Box

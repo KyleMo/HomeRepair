@@ -211,10 +211,20 @@ model DayOfWeekSetting {
 }
 
 enum BookingStatus {
+  // Booked, and the visit hasn't started
   Scheduled
+  // The technician is on the job
   InProgress
+  // The visit is over and nobody is going back. Includes a customer who turned
+  // down the repair, or an appliance not worth fixing
   Completed
+  // Called off before the visit. Frees the time for other bookings
   Cancelled
+  // The technician went, but the customer wasn't there. Frees the time too
+  NoShow
+  // The technician was there, but the job needs another visit, e.g. it's
+  // waiting on a part
+  ReturnVisit
 }
 
 model CompanyBooking {

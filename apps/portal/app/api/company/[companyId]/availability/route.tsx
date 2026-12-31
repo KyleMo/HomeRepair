@@ -4,6 +4,7 @@ import {
     buildAvailabilityForDay,
     dayjs,
     getDayOfWeekByInt,
+    SLOT_FREEING_STATUSES,
 } from "@firstfix/utility";
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
@@ -91,7 +92,7 @@ export const POST = async (
                                     },
                                 ],
                                 status: {
-                                    not: "Cancelled",
+                                    notIn: SLOT_FREEING_STATUSES,
                                 },
                             },
                         ],
